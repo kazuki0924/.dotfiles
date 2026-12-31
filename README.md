@@ -98,7 +98,7 @@ git clone https://github.com/kazuki0924/.dotfiles.git ~/.dotfiles
 | アプリ | 本人が許可するもの | 【Claude】設定と確認 |
 | --- | --- | --- |
 | Karabiner-Elements | 入力監視、バックグラウンド実行、ドライバの機能拡張 | 左の ⌘ 単押しで英数、右の ⌘ 単押しでかな、Caps Lock が Control になる |
-| Hammerspoon | アクセシビリティ | Launch Hammerspoon at login をオンにする。ウィンドウを切り替えると英字入力に戻る |
+| Hammerspoon | アクセシビリティ | Launch Hammerspoon at login をオンにする。ウィンドウを切り替えると英字入力に戻る。複数の画面があれば、hyper + A / D で左 / 右の画面と中身が入れ替わる |
 | DisplayLink Manager | 画面収録 | ログイン時の起動をオンにする。外部モニターが映る |
 | Display Pilot 2 | 求められたもの | モニターが認識される |
 
