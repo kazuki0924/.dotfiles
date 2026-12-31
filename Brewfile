@@ -1,5 +1,4 @@
 # アプリ
-cask "claude"
 cask "google-chrome"
 cask "slack"
 cask "notion"
@@ -12,7 +11,7 @@ cask "karabiner-elements"  # 左右の⌘単押しで英数/かな
 cask "bitwarden"
 cask "rancher"             # Docker、kubectl
 cask "display-pilot"       # BenQ モニター
-# KensingtonWorks と Parallels Desktop は手動(README 参照)
+# Claude は最初に手動で入れる。KensingtonWorks と Parallels Desktop も手動(README 参照)
 
 # フォント
 cask "font-fira-code"

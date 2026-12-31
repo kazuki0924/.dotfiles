@@ -2,6 +2,7 @@
 # 新しい Mac のセットアップ。何度実行しても問題ない。
 #   ./setup.sh             全部を順に実行する
 #   ./setup.sh link dock   指定した手順だけを実行する
+# brew と apps は Mac のパスワードを求めるので、本人がターミナルで実行する。
 # 手順: macos brew apps link vscode dock
 set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -73,4 +74,4 @@ done
 if [[ ${#FAILED[@]} -gt 0 ]]; then
   echo "失敗した手順: ${FAILED[*]}(./setup.sh ${FAILED[*]} でやり直せます)" >&2; exit 1
 fi
-echo "完了しました。続きは README の「手動の設定」へ。"
+echo "完了しました。README の次の手順へ進んでください。"

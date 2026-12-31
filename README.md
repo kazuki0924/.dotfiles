@@ -1,87 +1,139 @@
 # .dotfiles
 
-新しい Mac を 1 から設定するための手順書です。2 台目、3 台目も同じ手順で同じ状態になります。
+新しい Mac を 1 から設定するための手順書です。Claude がこの手順書を読み、コマンドと computer use(画面を見て Mac を操作する機能)で設定を進めます。2 台目、3 台目も同じ手順で同じ状態になります。
 
 対象は Apple シリコンの Mac です(macOS 26 で作成)。
 
-## 1. Mac の初期設定
+## 1. 本人がすること: Claude を使えるようにする
 
-1. 画面の案内に沿って設定する。言語は English、地域は Japan を選び、日本語を追加する。
-2. Apple Account でサインインする。
+1. Mac の初期設定を済ませる。言語は English、地域は Japan を選び、日本語を追加する。Apple Account にもサインインする。
+2. [Claude のデスクトップアプリ](https://claude.com/download)を入れて、サインインする。
+3. Claude の Settings > Capabilities > Computer use で **Enable computer use** をオンにする。
+4. 表示に沿って、macOS の **Accessibility** と **Screen Recording** を Claude に許可する。反映されない場合は、Claude を開き直す。
+5. Code タブを開き、フォルダにホームフォルダを選ぶ。権限モードは、コマンドの前に確認が入る **Manual** にする。
+6. 次の文を貼り付けて送る。
 
-## 2. このリポジトリを取得する
+```text
+https://github.com/kazuki0924/.dotfiles の README を読み、「2. Claude への決まり」を守って「3. 設定の手順」を上から順に進めてください。【本人】の手順に来たら、することを具体的に伝えて、私の返事を待ってください。
+```
 
-Terminal.app を開いて実行します。
+設定が終わるまで、Mac をスリープやロックにせず、Claude を開いたままにします。
+
+## 2. Claude への決まり
+
+- コマンドやファイルでできることは computer use を使わず、コマンドで行う。
+- 次のことは【本人】に任せ、代わりに行わない。
+  - パスワード、認証コード、ライセンスキーの入力
+  - アカウントへのサインイン
+  - macOS の権限の許可、利用規約への同意、購入
+- `sudo` が必要なコマンドは、本人にターミナルで実行してもらう。
+- computer use では、ブラウザは見るだけ、ターミナルとエディタはクリックだけができる。Web ページの操作にはブラウザ用のツールを使い、文字の入力が必要なら本人に頼む。
+- アプリの使用許可は、その手順に必要なものだけを求める。
+- 画面の表示がこの手順書と違うときは、推測で進めずに本人に確認する。
+- 鍵、トークン、メールアドレスをこのリポジトリに書かない。
+- 各手順のあとに「確認」を行い、失敗したら次へ進む前に本人に伝える。
+
+## 3. 設定の手順
+
+### 3-1. リポジトリを取得する
+
+1. 【Claude】`xcode-select -p` を実行する。失敗したら `xcode-select --install` を実行する。
+2. 【本人】開発者ツールの画面が出たら Install を押し、終わるまで待つ。
+3. 【Claude】リポジトリを取得する。
 
 ```bash
 git clone https://github.com/kazuki0924/.dotfiles.git ~/.dotfiles
 ```
 
-初回は開発者ツールのインストールを求められます。インストールが終わったら、もう一度同じコマンドを実行してください。
+### 3-2. Mac の設定とショートカット
 
-## 3. セットアップを実行する
+【Claude】キーボード、トラックパッド、Dock、Finder、ショートカットなどを設定する。
 
 ```bash
-~/.dotfiles/setup.sh
+~/.dotfiles/setup.sh macos
 ```
 
-次の順に進みます。途中で Mac のパスワードを求められることがあります。
+確認: `~/.dotfiles/scripts/macos.sh --check` の差が 0 件。
 
-| 順番 | 手順 | 内容 |
-| --- | --- | --- |
-| 1 | `macos` | キーボード、トラックパッド、Dock、Finder などの設定とショートカット |
-| 2 | `brew` | Homebrew |
-| 3 | `apps` | [Brewfile](Brewfile) のアプリ、フォント、CLI |
-| 4 | `link` | zsh、git、Karabiner、Hammerspoon、VS Code Insiders の設定ファイル |
-| 5 | `vscode` | VS Code Insiders の拡張機能 |
-| 6 | `dock` | Dock に並べるアプリ |
+### 3-3. Homebrew とアプリ
 
-失敗した手順は最後に表示されます。`~/.dotfiles/setup.sh apps` のように、手順の名前を付けるとそこだけやり直せます。
+【本人】Claude の Code タブでターミナルを開き(⌃`)、次を実行する。Mac のパスワードを求められたら入力する。
 
-終わったら、一度ログアウトしてログインし直します。
+```bash
+~/.dotfiles/setup.sh brew apps
+```
 
-## 4. 手動の設定
+[Brewfile](Brewfile) のアプリ、フォント、CLI が入ります。
 
-### 入力ソース
+確認: 【Claude】`/opt/homebrew/bin/brew bundle check --verbose --file ~/.dotfiles/Brewfile` で不足がない。
 
-システム設定 > Keyboard > Input Sources で、次の 2 つだけにします。
+### 3-4. 設定ファイル、拡張機能、Dock
+
+【Claude】zsh、git、Karabiner、Hammerspoon、VS Code Insiders の設定をリンクし、拡張機能と Dock を設定する。元からあるファイルは `.bak` を付けて残る。
+
+```bash
+~/.dotfiles/setup.sh link vscode dock
+```
+
+確認: `ls -l ~/.zshrc ~/.gitconfig ~/.hammerspoon ~/.config/karabiner` のリンク先が `~/.dotfiles` になっている。
+
+### 3-5. ログインし直す
+
+1. 【本人】一度ログアウトしてログインし、Claude を開いて同じ会話で「続けて」と送る。
+2. 【Claude】3-2 の確認をもう一度行う。
+
+### 3-6. 入力ソース
+
+【Claude】System Settings > Keyboard > Input Sources を開き、次の 2 つだけにする。
 
 - Japanese – Romaji
-- Unicode Hex Input(Others の中。Hammerspoon がこの入力ソースを使います)
+- Unicode Hex Input(Others の中。Hammerspoon がこの入力ソースを使う)
 
-### アプリの許可
+確認: ⌃ Space で 2 つが切り替わる。
 
-起動して、表示される案内に沿って許可します。
+### 3-7. アプリの許可
 
-- **Karabiner-Elements**: 入力監視、バックグラウンド実行、ドライバの機能拡張。左の ⌘ 単押しで英数、右の ⌘ 単押しでかな、Caps Lock が Control になります。
-- **Hammerspoon**: アクセシビリティ。Launch Hammerspoon at login もオンにします。
-- **DisplayLink Manager**: 画面収録。ログイン時の起動もオンにします。
+【Claude】アプリを 1 つずつ開き、許可する場所を案内する。【本人】許可する。
 
-### KensingtonWorks
+| アプリ | 本人が許可するもの | 【Claude】設定と確認 |
+| --- | --- | --- |
+| Karabiner-Elements | 入力監視、バックグラウンド実行、ドライバの機能拡張 | 左の ⌘ 単押しで英数、右の ⌘ 単押しでかな、Caps Lock が Control になる |
+| Hammerspoon | アクセシビリティ | Launch Hammerspoon at login をオンにする。ウィンドウを切り替えると英字入力に戻る |
+| DisplayLink Manager | 画面収録 | ログイン時の起動をオンにする。外部モニターが映る |
+| Display Pilot 2 | 求められたもの | モニターが認識される |
 
-Homebrew にないため、[公式サイト](https://www.kensington.com/software/kensingtonworks/)から入れます。アクセシビリティなどの許可が必要です。
+### 3-8. KensingtonWorks
 
-以前の設定の控え(2021 年): ポインタ速度 30、加速オン、慣性スクロールオン、追加ボタンは文字サイズの拡大と縮小。
+1. 【Claude】[公式サイト](https://www.kensington.com/software/kensingtonworks/)を開き、本人の了承を得て Mac 版をダウンロードし、インストーラを開く。
+2. 【本人】インストーラでパスワードを入力し、求められた権限を許可する。
+3. 【Claude】ポインタ速度 30、加速オン、慣性スクロールオンにする。追加ボタンには文字サイズの拡大と縮小を割り当てる(2021 年の設定の控えなので、本人に確認する)。
 
-### Raycast
+### 3-9. Raycast
+
+【Claude】Raycast の設定を次のようにする。
 
 - 起動キー: ⌥ Space
 - Navigation Bindings: Vim
 - 拡張機能: GitHub、Bitwarden、Brew、Folder Search
 
-### Warp
+【本人】各拡張機能にサインインする。
 
-- Vim モード: オン
-- 専用ウィンドウのホットキー: ⌃⌥⇧⌘ T、画面の上端に表示
-- 不透明度: 80、文字サイズ: 13、テーマ: OS に合わせる
+### 3-10. Warp
 
-### Chrome
+1. 【本人】サインインする。
+2. 【Claude】Settings で Vim モードをオン、不透明度を 80、文字サイズを 13、テーマを OS に合わせる設定にする。
+3. 【本人】専用ウィンドウのホットキーに ⌃⌥⇧⌘ T を入力する。位置は画面の上端にする(Claude は Warp に文字を入力できない)。
 
-ログインして同期をオンにし、既定のブラウザにします。
+### 3-11. サインイン
 
-### Git と GitHub
+1. 【本人】Chrome、Slack、Notion、Bitwarden にサインインする。Chrome は同期をオンにし、既定のブラウザにする。
+2. 【本人】ターミナルで GitHub にログインする。SSH を選ぶと、鍵の作成と登録もできる。
 
-名前とメールアドレスは公開しないため、リポジトリの外の `~/.gitconfig.user` に保存します。
+```bash
+gh auth login
+```
+
+3. 【本人】ターミナルで git の名前とメールアドレスを設定する。公開しないため、リポジトリの外の `~/.gitconfig.user` に保存する。
 
 ```bash
 git config --file ~/.gitconfig.user user.name "名前"
@@ -91,48 +143,39 @@ git config --file ~/.gitconfig.user user.name "名前"
 git config --file ~/.gitconfig.user user.email "メールアドレス"
 ```
 
-GitHub にログインします。SSH を選ぶと、新しい鍵の作成と登録もできます。
+### 3-12. 仕上げ
 
-```bash
-gh auth login
-```
+【Claude】各手順の「確認」をまとめて行い、終わったこと、失敗したこと、本人に残っていることを一覧で伝える。
 
-### 言語のバージョン
+言語は必要になったら入れる: `fnm install --lts`(Node.js)、`goenv install <version>`(Go)、`tenv tf install`(Terraform)。
 
-必要になったら `fnm install --lts`(Node.js)、`goenv install <version>`(Go)、`tenv tf install`(Terraform)で入れます。
+## 4. Parallels Desktop と Windows 11(使う Mac だけ)
 
-## 5. Parallels Desktop と Windows 11
+キーの値はこのリポジトリに書かず、Bitwarden に保存します。どちらのライセンスも 1 本で同時に使えるのは 1 台なので、複数の Mac で使うには台数分が必要です。
 
-キーは公開リポジトリに書かず、Bitwarden などに保存します。
+### リセット前に【本人】が確認すること
 
-### リセット前に控えるもの
+- [Parallels アカウント](https://my.parallels.com/)で、ライセンスとキー全体が見える([探し方](https://kb.parallels.com/115424))。
+- Windows のプロダクトキーが、Microsoft の注文メールか[注文履歴](https://account.microsoft.com/billing/orders/)で見える。
+- 今の macOS で Parallels と Windows が起動する。
+- Windows の Settings > System > Activation で、認証済みであることとエディションを確認し、Microsoft アカウントを紐付けている。
 
-- **Parallels Desktop のキー**: [Parallels アカウント](https://my.parallels.com/)の Active subscriptions and permanent licenses で確認できます。ない場合は Legacy licenses か購入時のメールを見ます([公式の説明](https://kb.parallels.com/115424))。`prlsrvctl info --license` で表示されるのはキーの一部だけです。
-- **Windows 11**: Windows の Settings > System > Activation を開きます。
-  - プロダクトキーで認証した場合は、購入時のメールや Microsoft の注文履歴にあるキーを控えます。この画面にキーの全体は表示されません。
-  - デジタルライセンスの場合は、控えるキーがありません。Microsoft アカウントに紐付いているかと、エディション(Home か Pro)を確認します。
+確認できないものがあれば、リセットしません。
 
 ### 新しい Mac での手順
 
-1. 持っているキーのバージョンに合う Parallels Desktop を入れる。最新版は別のキーが必要になることがあるため、Brewfile には入れていません。
-   - バージョン 18: [旧バージョンのダウンロード](https://kb.parallels.com/en/5802)
-   - 最新版: [ダウンロード](https://www.parallels.com/products/desktop/download/)
-2. キーを登録した Parallels アカウントでサインインし、一覧からライセンスを選ぶ([公式の説明](https://kb.parallels.com/114585))。
-3. Windows 11 を、以前と同じエディションで新しくインストールする。
-4. Settings > System > Activation で認証する。
-   - キーがある場合は Change product key に入力する。
-   - デジタルライセンスの場合は、同じ Microsoft アカウントでサインインし、Troubleshoot から再認証する([公式の説明](https://support.microsoft.com/help/20530))。
+1. 【Claude】本人の了承を得て、ライセンスと同じバージョンの Parallels Desktop を入れる。バージョン 18 は[旧バージョンのページ](https://kb.parallels.com/en/5802)にある。
+   - 永続ライセンスは購入したバージョンだけが対象なので、最新版は入れない。アップグレードや試用の案内も選ばない。
+   - バージョン 18 は macOS 26 に[正式対応していない](https://kb.parallels.com/114381)。
+2. 【本人】ライセンスを登録した Parallels アカウントでサインインし、一覧からライセンスを選ぶ。使用中と表示されたら [Activate on This Mac](https://kb.parallels.com/123461) を選ぶ。
+3. 【Claude】Windows 11 を、購入したものと同じエディション(Pro)で新しく入れる。
+4. 【本人】Windows の Settings > System > Activation > Change product key にキーを入力する。
+   - 拒否されたら、Troubleshoot から[再認証](https://support.microsoft.com/help/20530)する。それでも通らなければ、買い直す前に注文メールを添えて Microsoft サポートに連絡する。
 
 ## 設定を変えたとき
 
-今の Mac とこのリポジトリの Mac 設定の差は、次のコマンドで確認できます。何も変更しません。
-
-```bash
-~/.dotfiles/scripts/macos.sh --check
-```
-
 VS Code Insiders、Karabiner、zsh などの設定はリンクなので、変更はそのままこのリポジトリに反映されます。commit して push し、他の Mac では `git pull` します。
 
-その Mac だけの zsh 設定は `~/.zshrc.local` に書きます。鍵やトークンはこのリポジトリに入れません。
+Mac 本体の設定を変えたときは、`scripts/macos.sh` も直します。その Mac だけの zsh 設定は `~/.zshrc.local` に書きます。
 
 以前の設定は [.dotfiles-bk](https://github.com/kazuki0924/.dotfiles-bk) にあります。
