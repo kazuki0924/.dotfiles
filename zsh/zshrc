@@ -1,0 +1,56 @@
+# Homebrew
+[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
+
+export EDITOR="nvim" VISUAL="nvim" PAGER="less -R"
+export LANG="en_US.UTF-8"
+export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
+export PNPM_HOME="$HOME/Library/pnpm"
+export GOENV_ROOT="$HOME/.goenv"
+path=("$PNPM_HOME" "$HOME/.rd/bin" $path)
+typeset -U path
+
+# 履歴
+HISTFILE="$HOME/.zhistory" HISTSIZE=100000 SAVEHIST=100000
+setopt share_history extended_history hist_ignore_all_dups hist_ignore_space hist_verify
+setopt auto_cd auto_pushd pushd_ignore_dups pushd_silent interactive_comments
+unsetopt beep
+
+# 補完
+[[ -n "$HOMEBREW_PREFIX" ]] && fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
+autoload -Uz compinit && compinit
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+
+# ツール
+(( $+commands[fnm] ))    && eval "$(fnm env --use-on-cd)"
+(( $+commands[goenv] ))  && eval "$(goenv init -)"
+(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
+if (( $+commands[fzf] )); then
+  export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border --info=inline"
+  export FZF_DEFAULT_COMMAND="fd --type f --hidden --follow --exclude .git"
+  export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+  [[ -t 0 ]] && source <(fzf --zsh)
+fi
+
+# エイリアス
+alias a="aws" b="bash" c="clear" g="lazygit" o="open" s="source ~/.zshrc" v="nvim"
+alias l="eza -lbF --icons --git" ll="eza -lbGF --icons --git" lt="eza --tree --icons"
+alias gS="git status" gd="git diff" gp="git pull" gP="git push" glo="git log --oneline"
+alias gaa="git add --all" gc="git checkout" gcb="git checkout -b" gcm="git commit -m"
+alias gpsu='git push --set-upstream origin "$(git branch --show-current)"'
+alias gpfwl="git push --force-with-lease"
+alias tf="terraform"
+
+gacp() { # 全部を add して commit、push する
+  [[ -n "$*" ]] || { echo "usage: gacp <message>" >&2; return 1; }
+  git add . && git commit -m "$*" && git push origin HEAD
+}
+
+# このMacだけの設定(リポジトリには入れない)
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+
+# 最後に読み込む必要がある
+for f in zsh-autosuggestions zsh-syntax-highlighting; do
+  [[ -f "$HOMEBREW_PREFIX/share/$f/$f.zsh" ]] && source "$HOMEBREW_PREFIX/share/$f/$f.zsh"
+done
+unset f

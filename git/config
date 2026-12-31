@@ -1,0 +1,11 @@
+[init]
+	defaultBranch = main
+[core]
+	excludesfile = ~/.gitignore_global
+[pull]
+	rebase = true
+[push]
+	autoSetupRemote = true
+[include]
+	# 名前とメールアドレスは公開しないため、このファイルに書く
+	path = ~/.gitconfig.user

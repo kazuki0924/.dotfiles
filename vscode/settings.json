@@ -1,0 +1,69 @@
+{
+	"git.confirmSync": false,
+	"files.associations": {
+		".bash_history": "text",
+		".env*": "dotenv",
+		".terraformrc": "hcl",
+		"*.bats": "shellscript",
+		"*.tftpl": "jinjaform",
+		"user-settings.json": "jsonc",
+		".tftpl": "terraform-vars",
+		"root.hcl": "terragrunt",
+		"terragrunt.hcl": "hcl",
+		"root*.hcl": "hcl",
+		"**/fixtures/helm/**/*.yml": "helm"
+	},
+	"editor.tokenColorCustomizations": {
+		"[*Light*]": {
+			"textMateRules": [
+				{
+					"scope": "ref.matchtext",
+					"settings": {
+						"foreground": "#000"
+					}
+				}
+			]
+		},
+		"[*Dark*]": {
+			"textMateRules": [
+				{
+					"scope": "ref.matchtext",
+					"settings": {
+						"foreground": "#fff"
+					}
+				}
+			]
+		},
+		"textMateRules": []
+	},
+	"errorLens.excludeByMessage": [
+		"Unexpected value 'typed'",
+		"Unexpected value 'models'",
+		"Context access might be invalid: issue",
+		"Expected \"#\", \"#@\", \"(\", \"/*\", \"/**\", \"//\", \"<\", [ \\t\\n\\r], or [a-zA-Z0-9_] but \".\" found."
+	],
+	"chat.tools.terminal.outputLocation": "chat",
+	"docker.extension.enableComposeLanguageServer": false,
+	"json.schemaDownload.trustedDomains": {
+		"https://schemastore.azurewebsites.net/": true,
+		"https://raw.githubusercontent.com/microsoft/vscode/": true,
+		"https://raw.githubusercontent.com/devcontainers/spec/": true,
+		"https://www.schemastore.org/": true,
+		"https://json.schemastore.org/": true,
+		"https://json-schema.org/": true,
+		"https://developer.microsoft.com/json-schemas/": true,
+		"https://raw.githubusercontent.com/": true,
+		"https://biomejs.dev/": true,
+		"https://biomejs.dev": true,
+		"https://unpkg.com": true
+	},
+	"vs-kubernetes": {
+		"vscode-kubernetes.minikube-path-linux": "/root/.local/state/vs-kubernetes/tools/minikube/linux-arm64/minikube"
+	},
+	"markdown.extension.completion.enabled": true,
+	"write-good.write-good-config": {
+		"noTooWordy": false,
+		"tooWordy": false
+	},
+	"git.confirmNoVerifyCommit": false
+}

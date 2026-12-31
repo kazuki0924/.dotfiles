@@ -1,0 +1,22 @@
+# show hidden
+--hidden
+
+# limit lines
+# --max-columns=150
+# --max-columns-preview
+
+# limit counts
+# --max-count=10
+
+# add types
+--type-add
+web:*.{html,css,js}*
+
+# using glob patterns to include/exclude files or folders
+--glob=!{git,node_modules,dist}/*
+
+# set the colors.
+--pretty
+
+# casing
+--smart-case
