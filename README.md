@@ -285,6 +285,12 @@ fdesetup status
 ### リセット前に【本人】が確認すること
 
 - [Parallels アカウント](https://my.parallels.com/)で、ライセンスとキー全体が見える([探し方](https://kb.parallels.com/115424))。
+- Parallels のライセンスがフル版かアップグレード版か。アップグレード版の認証には、[以前のバージョンのキーも必要](https://kb.parallels.com/en/124225)なので、そのキーも保存しておく。【Claude】次のコマンドで調べる。`False` ならフル版、`True` ならアップグレード版。キーは表示されない。
+
+```bash
+/usr/bin/python3 -c "import json; d=json.load(open('/Library/Preferences/Parallels/licenses.json'))['license']; d=json.loads(d) if isinstance(d,str) else d; print(d['is_upgrade'])"
+```
+
 - Windows のプロダクトキーが、Microsoft の注文メールか[注文履歴](https://account.microsoft.com/billing/orders/)で見える。
 - 今の macOS(リセット後に使うのと同じバージョン)で Parallels と Windows が起動する。
 - Windows の Settings > System > Activation で、認証済みであることとエディションを確認し、Microsoft アカウントを紐付けている。
