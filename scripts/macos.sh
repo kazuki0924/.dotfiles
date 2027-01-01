@@ -34,6 +34,10 @@ set_ g NSAutomaticPeriodSubstitutionEnabled bool false
 set_ g NSAutomaticQuoteSubstitutionEnabled bool false
 set_ g NSAutomaticDashSubstitutionEnabled bool false
 
+# Caps Lock は Karabiner で hyper にするので、macOS 側の割り当ては外しておく
+if [[ "$MODE" == "--check" ]]; then "$DIR/scripts/reset-capslock.sh" --check || DIFFS=$((DIFFS + 1))
+else "$DIR/scripts/reset-capslock.sh"; fi
+
 # --- トラックパッド、マウス ---
 set_ g com.apple.trackpad.scaling float 3
 set_ g com.apple.scrollwheel.scaling float 1.7

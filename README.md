@@ -133,7 +133,7 @@ macOS 27.3 以降は、「アクセシビリティ」の許可が System & App P
 
 | アプリ | 本人が許可するもの | 【Claude】設定と確認 |
 | --- | --- | --- |
-| Karabiner-Elements | 入力監視、バックグラウンド実行、ドライバの機能拡張 | 左の ⌘ 単押しで英数、右の ⌘ 単押しでかな、Caps Lock が Control になる |
+| Karabiner-Elements | 入力監視、バックグラウンド実行、ドライバの機能拡張 | 左の ⌘ 単押しで英数、右の ⌘ 単押しでかな、Caps Lock が hyper(⌃⌥⇧⌘)、右の Shift が Caps Lock になる |
 | Hammerspoon | アクセシビリティ | Launch Hammerspoon at login をオンにする。ウィンドウを切り替えると英字入力に戻る。複数の画面があれば、hyper + A / D で左 / 右の画面と中身が入れ替わる |
 | DisplayLink Manager | 画面収録 | ログイン時の起動をオンにする。外部モニターが映る |
 | Display Pilot 2 | 求められたもの | モニターが認識される |
@@ -161,6 +161,7 @@ macOS 27.3 以降は、「アクセシビリティ」の許可が System & App P
 - 起動キー: ⌥ Space
 - Navigation Bindings: Vim Motions
 - 拡張機能: GitHub、Bitwarden、Brew、Folder Search
+- Hyper Key: 設定しない。Caps Lock を hyper にするのは Karabiner なので、両方で設定するとぶつかる
 - Settings > Shortcuts に、前の Mac で使っていたショートカットが並んでいる
 
 ### 3-10. Warp
