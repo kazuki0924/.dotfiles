@@ -11,6 +11,7 @@ cask "karabiner-elements"  # 左右の⌘単押しで英数/かな
 cask "bitwarden"
 cask "rancher"             # Docker、kubectl
 cask "display-pilot"       # BenQ モニター(Display Pilot 2)
+cask "keymapp"             # ZSA キーボードの配置の表示と書き込み
 cask "steam"
 cask "discord"
 cask "nordvpn"

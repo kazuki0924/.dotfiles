@@ -106,6 +106,7 @@ macOS 27.3 以降は、「アクセシビリティ」の許可が System & App P
 | Hammerspoon | アクセシビリティ | Launch Hammerspoon at login をオンにする。ウィンドウを切り替えると英字入力に戻る。複数の画面があれば、hyper + A / D で左 / 右の画面と中身が入れ替わる |
 | DisplayLink Manager | 画面収録 | ログイン時の起動をオンにする。外部モニターが映る |
 | Display Pilot 2 | 求められたもの | モニターが認識される |
+| Keymapp | 求められたもの | ZSA のキーボードをつなぐと、今のキー配置が表示される。配置はキーボード本体に保存されているので、書き込み直しは不要 |
 | NordVPN | VPN 構成の追加など、求められたもの | 本人がサインインしたあと、接続できる |
 
 ### 3-8. KensingtonWorks
