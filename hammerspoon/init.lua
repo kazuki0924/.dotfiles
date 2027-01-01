@@ -14,3 +14,7 @@ local hyper = { 'ctrl', 'alt', 'shift', 'cmd' }
 local swapScreens = require('swap_screens')
 hs.hotkey.bind(hyper, 'a', function() swapScreens.swap('toWest') end)
 hs.hotkey.bind(hyper, 'd', function() swapScreens.swap('toEast') end)
+
+-- hyper + Return で、アプリをすべて終了してから Slack、Claude、Chrome を起動して配置する
+local startWork = require('start_work')
+hs.hotkey.bind(hyper, 'return', startWork.run)

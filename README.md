@@ -216,6 +216,26 @@ git config --file ~/.gitconfig.user user.email "メールアドレス"
 4. 【本人】Windows の Settings > System > Activation > Change product key にキーを入力する。
    - 拒否されたら、Troubleshoot から[再認証](https://support.microsoft.com/help/20530)する。それでも通らなければ、買い直す前に注文メールを添えて Microsoft サポートに連絡する。
 
+## 作業を始めるとき(hyper + Return)
+
+hyper(Caps Lock)+ Return を押すと、Hammerspoon が次を続けて行います。処理は [start_work.lua](hammerspoon/start_work.lua) にあります。
+
+1. 開いているアプリをすべて終了する。Claude やターミナルも終了するので、実行中の作業は止まる。
+   - 強制終了はしない。保存の確認が出たアプリは返事を待ち、60 秒たっても終わらなければ開いたまま残して進む。
+   - Finder と、Raycast や DisplayLink Manager などメニューバーだけに出るアプリは終了しない。
+2. 外部モニターの枚数に合わせてアプリを起動する。Mac 本体の画面は、開いていても数えない。
+
+| 外部モニター | 起動するアプリ |
+| --- | --- |
+| 3 枚 | 左に Slack、真ん中に Claude、右に Chrome。それぞれ画面いっぱいに広げる(macOS のフルスクリーンにはしない) |
+| それ以外 | Claude だけ。広げない |
+
+左右の順は、System Settings > Displays の並びで決まります。
+
+確認: 【本人】開いている書類を保存してから hyper + Return を押す。Claude も終了するので、Claude は代わりに試さない。
+
+**未確認**: 実際のアプリの終了と、3 枚の外部モニターへの配置は、まだ試していない。
+
 ## 設定を変えたとき
 
 VS Code Insiders、Karabiner、zsh などの設定はリンクなので、変更はそのままこのリポジトリに反映されます。commit して push し、他の Mac では `git pull` します。
