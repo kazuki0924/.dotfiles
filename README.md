@@ -216,7 +216,23 @@ git config --file ~/.gitconfig.user user.name "名前"
 git config --file ~/.gitconfig.user user.email "メールアドレス"
 ```
 
-### 3-12. 仕上げ
+### 3-12. ディスクの暗号化(FileVault)
+
+Mac をなくしたり盗まれたりしても、中身を読まれないようにします。
+
+1. 【Claude】今の状態を調べる。`FileVault is On.` と出たら、この手順は終わり。
+
+```bash
+fdesetup status
+```
+
+2. 【本人】オフなら、System Settings > Privacy & Security > FileVault でオンにする([公式の説明](https://support.apple.com/guide/mac-help/mh11785/mac))。復旧キーが表示されたら、Bitwarden に保存する。
+
+ログインのパスワードと復旧の手段を両方なくすと、ディスクの中身は取り出せなくなります。復旧キーは、このリポジトリにも Claude との会話にも書きません。
+
+確認: 【Claude】`fdesetup status` が `FileVault is On.` になっている。暗号化の途中なら、そのことを本人に伝える。
+
+### 3-13. 仕上げ
 
 【Claude】各手順の「確認」をまとめて行い、終わったこと、失敗したこと、本人に残っていることを一覧で伝える。
 
@@ -271,7 +287,7 @@ Mac 本体の設定を変えたときは、`scripts/macos.sh` も直します。
 
 Raycast の設定は MacBook Air で変え、0-1 の手順 3 から書き出し直し、iCloud Drive の `Raycast` フォルダに置きます。読み込みは今の設定に追加する形で、[上書きはされない](https://manual.raycast.com/import-export)ため、設定済みの Mac で変わらない項目は手で直します。
 
-以前の設定は [.dotfiles-bk](https://github.com/kazuki0924/.dotfiles-bk) にあります。
+以前の設定は [.dotfiles-bk](https://github.com/kazuki0924/.dotfiles-bk)(非公開)にあります。
 
 ## 2 台の Mac の違いを調べるとき
 
