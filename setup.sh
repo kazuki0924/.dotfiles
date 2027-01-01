@@ -36,7 +36,6 @@ step_link() {
   link zsh/zshrc "$HOME/.zshrc"
   link git/config "$HOME/.gitconfig"
   link git/ignore "$HOME/.gitignore_global"
-  link ripgrep/ripgreprc "$HOME/.ripgreprc"
   link karabiner "$HOME/.config/karabiner"      # Karabiner はフォルダごとリンクする必要がある
   link hammerspoon "$HOME/.hammerspoon"
   link vscode/settings.json "$user/settings.json"
@@ -52,13 +51,19 @@ step_vscode() {
   return $rc
 }
 
+# Dock を下の4つだけにする。今の並びと、右側のフォルダ(ダウンロードなど)は外れる
 step_dock() {
-  local dockutil=/opt/homebrew/bin/dockutil app
-  "$dockutil" --remove all --no-restart
+  local domain="${DOCK_DOMAIN:-com.apple.dock}" app path rc=0 tiles=()
   for app in "Google Chrome" "Visual Studio Code - Insiders" "Warp" "Slack"; do
-    "$dockutil" --add "/Applications/$app.app" --no-restart
+    path="/Applications/$app.app"
+    [[ -d "$path" ]] || { echo "アプリがないので Dock に入れません: $app" >&2; rc=1; continue; }
+    tiles+=("<dict><key>tile-type</key><string>file-tile</string><key>tile-data</key><dict><key>file-label</key><string>$app</string><key>file-data</key><dict><key>_CFURLString</key><string>file://${path// /%20}/</string><key>_CFURLStringType</key><integer>15</integer></dict></dict></dict>")
   done
-  killall Dock
+  [[ ${#tiles[@]} -gt 0 ]] || return 1
+  /usr/bin/defaults write "$domain" persistent-apps -array "${tiles[@]}"
+  /usr/bin/defaults write "$domain" persistent-others -array
+  if [[ "$domain" == com.apple.dock ]]; then killall Dock; fi
+  return $rc
 }
 
 [[ $# -gt 0 ]] || set -- macos brew apps link vscode dock

@@ -20,26 +20,8 @@ cask "nordvpn"
 cask "font-fira-code"
 cask "font-fira-code-nerd-font"
 
-# CLI
+# CLI(この4つだけにする)
 brew "awscli"
-brew "bat"
-brew "dockutil"            # setup.sh の dock で使う
-brew "eza"
-brew "fd"
-brew "fnm"
-brew "fzf"
 brew "gh"
 brew "git"
-brew "goenv"
-brew "jq"
-brew "lazygit"
-brew "make"
-brew "neovim"
-brew "pnpm"
-brew "ripgrep"
-brew "tenv"
-brew "trivy"
-brew "yq"
-brew "zoxide"
-brew "zsh-autosuggestions"
-brew "zsh-syntax-highlighting"
+brew "make"                # gmake という名前で入る。make は macOS 標準のものが動く

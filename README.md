@@ -153,8 +153,6 @@ git config --file ~/.gitconfig.user user.email "メールアドレス"
 
 【Claude】各手順の「確認」をまとめて行い、終わったこと、失敗したこと、本人に残っていることを一覧で伝える。
 
-言語は必要になったら入れる: `fnm install --lts`(Node.js)、`goenv install <version>`(Go)、`tenv tf install`(Terraform)。
-
 ## 4. Parallels Desktop と Windows 11(使う Mac だけ)
 
 キーの値はこのリポジトリに書かず、Bitwarden に保存します。どちらのライセンスも 1 本で同時に使えるのは 1 台なので、複数の Mac で使うには台数分が必要です。
@@ -185,3 +183,11 @@ VS Code Insiders、Karabiner、zsh などの設定はリンクなので、変更
 Mac 本体の設定を変えたときは、`scripts/macos.sh` も直します。その Mac だけの zsh 設定は `~/.zshrc.local` に書きます。
 
 以前の設定は [.dotfiles-bk](https://github.com/kazuki0924/.dotfiles-bk) にあります。
+
+## 2 台の Mac の違いを調べるとき
+
+それぞれの Mac で次を実行すると、設定とアプリの一覧がホームの `mac-inventory-<機種>.txt` に書き出されます。読み取るだけで、設定は変えません。2 つのファイルを Claude に渡すと、違いをまとめます。
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/kazuki0924/.dotfiles/main/scripts/inventory.sh | bash
+```
