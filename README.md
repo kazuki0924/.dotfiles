@@ -2,14 +2,17 @@
 
 新しい Mac を 1 から設定するための手順書です。Claude がこの手順書を読み、コマンドと computer use(画面を見て Mac を操作する機能)で設定を進めます。2 台目、3 台目も同じ手順で同じ状態になります。
 
-対象は Apple シリコンの Mac です(macOS 26 で作成)。
+対象は、macOS 27.3 以降の Apple シリコンの Mac です。
 
 ## 1. 本人がすること: Claude を使えるようにする
 
 1. Mac の初期設定を済ませる。言語は English、地域は Japan を選び、日本語を追加する。Apple Account にもサインインする。
 2. [Claude のデスクトップアプリ](https://claude.com/download)を入れて、サインインする。
 3. Claude の Settings > Capabilities > Computer use で **Enable computer use** をオンにする。
-4. 表示に沿って、macOS の **Accessibility** と **Screen Recording** を Claude に許可する。反映されない場合は、Claude を開き直す。
+4. 各権限の横の **Open System Settings** を押し、macOS の **Accessibility** と **Screen Recording** を Claude に許可する。反映されない場合は、Claude を開き直す。
+   - macOS 27.3 で、以前の Accessibility は **System & App Protection Override** と **Accessibility** の 2 つに[分かれた](https://developer.apple.com/news/?id=oqng0zjk)。Claude の画面の案内と違うときは、画面の案内を優先する。
+   - **未確認**: デスクトップアプリでどちらの許可が必要かは、公式の案内に書かれていない。[ターミナル版の案内](https://code.claude.com/docs/en/computer-use)では、System Settings > Privacy & Security > System & App Protection Override で **+** から追加し、**Override System Protections** を選ぶ。**Choose Apps** を選ぶと、クリックや入力が安定しないとされている。
+   - Override System Protections は、Mac 全体の操作を許す強い権限。設定が終わって computer use を使わないなら、オフに戻す。
 5. Code タブを開き、フォルダにホームフォルダを選ぶ。権限モードは、コマンドの前に確認が入る **Manual** にする。
 6. 次の文を貼り付けて送る。
 
@@ -95,12 +98,15 @@ git clone https://github.com/kazuki0924/.dotfiles.git ~/.dotfiles
 
 【Claude】アプリを 1 つずつ開き、許可する場所を案内する。【本人】許可する。
 
+macOS 27.3 以降は、「アクセシビリティ」の許可が System & App Protection Override の側に表示されることがある。**未確認**: 下の各アプリがどちらを求めるかは、新しい Mac で確かめていない。アプリの案内に従い、動作は右の列で確認する。
+
 | アプリ | 本人が許可するもの | 【Claude】設定と確認 |
 | --- | --- | --- |
 | Karabiner-Elements | 入力監視、バックグラウンド実行、ドライバの機能拡張 | 左の ⌘ 単押しで英数、右の ⌘ 単押しでかな、Caps Lock が Control になる |
 | Hammerspoon | アクセシビリティ | Launch Hammerspoon at login をオンにする。ウィンドウを切り替えると英字入力に戻る。複数の画面があれば、hyper + A / D で左 / 右の画面と中身が入れ替わる |
 | DisplayLink Manager | 画面収録 | ログイン時の起動をオンにする。外部モニターが映る |
 | Display Pilot 2 | 求められたもの | モニターが認識される |
+| NordVPN | VPN 構成の追加など、求められたもの | 本人がサインインしたあと、接続できる |
 
 ### 3-8. KensingtonWorks
 
@@ -126,7 +132,7 @@ git clone https://github.com/kazuki0924/.dotfiles.git ~/.dotfiles
 
 ### 3-11. サインイン
 
-1. 【本人】Chrome、Slack、Notion、Bitwarden にサインインする。Chrome は同期をオンにし、既定のブラウザにする。
+1. 【本人】Chrome、Slack、Notion、Bitwarden、Steam、Discord、NordVPN にサインインする。Chrome は同期をオンにし、既定のブラウザにする。
 2. 【本人】ターミナルで GitHub にログインする。SSH を選ぶと、鍵の作成と登録もできる。
 
 ```bash
@@ -157,7 +163,7 @@ git config --file ~/.gitconfig.user user.email "メールアドレス"
 
 - [Parallels アカウント](https://my.parallels.com/)で、ライセンスとキー全体が見える([探し方](https://kb.parallels.com/115424))。
 - Windows のプロダクトキーが、Microsoft の注文メールか[注文履歴](https://account.microsoft.com/billing/orders/)で見える。
-- 今の macOS で Parallels と Windows が起動する。
+- 今の macOS(リセット後に使うのと同じバージョン)で Parallels と Windows が起動する。
 - Windows の Settings > System > Activation で、認証済みであることとエディションを確認し、Microsoft アカウントを紐付けている。
 
 確認できないものがあれば、リセットしません。
@@ -166,7 +172,7 @@ git config --file ~/.gitconfig.user user.email "メールアドレス"
 
 1. 【Claude】本人の了承を得て、ライセンスと同じバージョンの Parallels Desktop を入れる。バージョン 18 は[旧バージョンのページ](https://kb.parallels.com/en/5802)にある。
    - 永続ライセンスは購入したバージョンだけが対象なので、最新版は入れない。アップグレードや試用の案内も選ばない。
-   - バージョン 18 は macOS 26 に[正式対応していない](https://kb.parallels.com/114381)。
+   - バージョン 18 は macOS 26 以降に[正式対応していない](https://kb.parallels.com/114381)。
 2. 【本人】ライセンスを登録した Parallels アカウントでサインインし、一覧からライセンスを選ぶ。使用中と表示されたら [Activate on This Mac](https://kb.parallels.com/123461) を選ぶ。
 3. 【Claude】Windows 11 を、購入したものと同じエディション(Pro)で新しく入れる。
 4. 【本人】Windows の Settings > System > Activation > Change product key にキーを入力する。
