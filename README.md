@@ -4,6 +4,37 @@
 
 対象は、macOS 27.3 以降の Apple シリコンの Mac です。
 
+## 0. 引き継ぎ前の Mac でする作業
+
+今の Mac をリセットしたり手放したりする前に行います。Claude に任せるときは、今の Mac で次の文を送ります。
+
+```text
+https://github.com/kazuki0924/.dotfiles の README を読み、「2. Claude への決まり」を守って「0. 引き継ぎ前の Mac でする作業」を進めてください。
+```
+
+### 0-1. Raycast の設定を書き出す
+
+ショートカット、エイリアス、拡張機能などを 1 つのファイル(`.rayconfig`)にまとめ、新しい Mac で読み込みます([公式の説明](https://manual.raycast.com/import-export))。
+
+1. 【Claude】Raycast の Settings > About でバージョンを確認する。1 系なら、Raycast の **Check for Updates** で 2 系に更新する。
+   - 1 系のデータを 2 系へ移すには、1.104.16 以降から更新する必要がある。それより古ければ、先に 1 系の最新版にする。
+   - 更新中に移すデータを選ぶ画面では、**Settings, Aliases & Hotkeys** を含める。
+   - 先に更新するのは、新しい Mac には 2 系が入るため。1 系のファイルも 2 系で読み込めるが、公式の説明では、その場合ショートカットは手動で設定し直す前提になっている。
+2. 【本人】更新後に権限を求められたら許可する。ショートカットがいつもどおり動くことも確かめる。
+3. 【Claude】Raycast で **Export Settings & Data** を開く。
+4. 【本人】8 文字以上のパスフレーズを入力し、Bitwarden に保存する。新しい Mac で読み込むときに使う。
+5. 【本人】できた `.rayconfig` ファイルを、AirDrop で別の Mac に送るか、自分だけが見られるクラウドに置く。リセットする Mac の中だけに残さない。
+
+`.rayconfig` には、クリップボードの履歴、メモ、AI とのチャットなど個人的な内容も入ります。暗号化されていますが、このリポジトリを含め、公開される場所には置きません。
+
+確認: 【本人】別の Mac かクラウドにファイルがあり、パスフレーズが Bitwarden にある。
+
+**未確認**: 更新から書き出し、読み込みまでの流れは、まだ実際には試していない。
+
+### 0-2. Parallels と Windows のライセンスを確認する
+
+Parallels を使っている Mac では、4 の「リセット前に【本人】が確認すること」を済ませます。
+
 ## 1. 本人がすること: Claude を使えるようにする
 
 1. Mac の初期設定を済ませる。言語は English、地域は Japan を選び、日本語を追加する。Apple Account にもサインインする。
@@ -117,13 +148,20 @@ macOS 27.3 以降は、「アクセシビリティ」の許可が System & App P
 
 ### 3-9. Raycast
 
-【Claude】Raycast の設定を次のようにする。
+0-1 で書き出したファイルを読み込みます。2 台目、3 台目でも同じファイルを使えます。
+
+1. 【本人】`.rayconfig` ファイルを、この Mac の「ダウンロード」フォルダに置く。
+2. 【Claude】Raycast を開き、**Import Settings & Data** でファイルを選ぶ。
+3. 【Claude】読み込む項目は、**Settings, Aliases & Hotkeys**、**Extensions**、**Quicklinks**、**Snippets**、**Window Management Layouts** にする。クリップボードの履歴やチャットなどのデータは外す。
+4. 【本人】パスフレーズを入力する。求められた権限を許可し、各拡張機能にサインインする。
+5. 【本人】読み込めたことを確かめたら、「ダウンロード」フォルダのファイルを削除する。
+
+確認: 【Claude】次のとおりになっている。違うものがあれば本人に伝える。
 
 - 起動キー: ⌥ Space
-- Navigation Bindings: Vim
+- Navigation Bindings: Vim Motions
 - 拡張機能: GitHub、Bitwarden、Brew、Folder Search
-
-【本人】各拡張機能にサインインする。
+- Settings > Shortcuts に、前の Mac で使っていたショートカットが並んでいる
 
 ### 3-10. Warp
 
