@@ -115,9 +115,9 @@ check_capslock() {
   done
 }
 
-# 名前は Mac の言語で変わるので、アプリは識別子で比べる。左から Apps、System Settings、Slack、Claude、Google Chrome、Raycast
+# 名前は Mac の言語で変わるので、アプリは識別子で比べる。左から Apps、System Settings、Slack、Claude、Google Chrome
 check_dock() {
-  local want="com.apple.apps.launcher, com.apple.systempreferences, com.tinyspeck.slackmacgap, com.anthropic.claudefordesktop, com.google.Chrome, com.raycast.macos"
+  local want="com.apple.apps.launcher, com.apple.systempreferences, com.tinyspeck.slackmacgap, com.anthropic.claudefordesktop, com.google.Chrome"
   local now others folders
   now="$(defaults read com.apple.dock persistent-apps 2>/dev/null |
     sed -nE 's/^ *"?bundle-identifier"? = "?([^";]*)"?;$/\1/p' | paste -sd '|' - | sed 's/|/, /g')"

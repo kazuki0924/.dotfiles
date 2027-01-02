@@ -232,11 +232,11 @@ Dock の並びは、アプリを入れたあとに 3-4 で決める。
 ~/.dotfiles/setup.sh link vscode
 ```
 
-2. 【Claude】computer use で、Dock を次の並びにする。MacBook Air の 2027 年 1 月 2 日時点の並び(macOS 27.3.1)に合わせている。Dock は隠れているので、ポインタを画面の下端に置くと出てくる。
+2. 【Claude】computer use で、Dock を次の並びにする。MacBook Air の 2027 年 1 月 2 日時点の並び(macOS 27.3.1)から、Raycast を除いたもの。Dock は隠れているので、ポインタを画面の下端に置くと出てくる。
 
    | 場所 | 左からの順番 |
    | --- | --- |
-   | アプリ(区切り線の左) | **Apps、System Settings、Slack、Claude、Google Chrome、Raycast** の 6 つだけ |
+   | アプリ(区切り線の左) | **Apps、System Settings、Slack、Claude、Google Chrome** の 5 つだけ |
    | フォルダ(区切り線の右) | **Downloads** だけ |
 
    - 外す: アイコンを右クリックし、Options > Remove from Dock を選ぶ。
