@@ -34,6 +34,7 @@ check_settings() {
   want "$t > Add period with double-space" -g NSAutomaticPeriodSubstitutionEnabled 0
   want "$t > Use smart quotes and dashes(引用符)" -g NSAutomaticQuoteSubstitutionEnabled 0
   want "$t > Use smart quotes and dashes(ダッシュ)" -g NSAutomaticDashSubstitutionEnabled 0
+  want "$t > Show inline predictive text" -g NSAutomaticInlinePredictionEnabled 0
 
   want "Trackpad > Tracking speed" -g com.apple.trackpad.scaling 3
   want "Trackpad > Click" com.apple.AppleMultitouchTrackpad FirstClickThreshold 2   # 2 は Firm
@@ -48,6 +49,7 @@ check_settings() {
   want "Desktop & Dock > Automatically hide and show the Dock" com.apple.dock autohide 1
   want "Desktop & Dock > Stage Manager" com.apple.WindowManager GloballyEnabled 1
   want "Desktop & Dock > Ask to keep changes when closing documents" -g NSCloseAlwaysConfirmsChanges 1
+  want "Desktop & Dock > Tiled windows have margins" com.apple.WindowManager EnableTiledWindowMargins 0
   want "Desktop & Dock > Group windows by application" com.apple.dock expose-group-apps 1
   want "Desktop & Dock > Hot Corners(右下)" com.apple.dock wvous-br-corner 1
 
@@ -67,6 +69,10 @@ check_settings() {
   want "Finder > Advanced > When performing a search" com.apple.finder FXDefaultSearchScope SCcf
   want "Finder > View > as Columns" com.apple.finder FXPreferredViewStyle clmv
   want "スクリーンショット > Options > Save to" com.apple.screencapture target clipboard
+
+  want "Accessibility > Zoom > Use trackpad gesture to zoom" com.apple.universalaccess closeViewTrackpadGestureZoomEnabled 1
+  want "Accessibility > Zoom > Use scroll gesture with modifier keys to zoom" com.apple.universalaccess closeViewScrollWheelToggle 1
+  want "Accessibility > Zoom > Modifier key for scroll gesture" com.apple.universalaccess closeViewScrollWheelModifiersInt 262144 262144   # 262144 は Control
 
   check_hotkeys
   check_capslock

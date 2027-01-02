@@ -164,6 +164,7 @@ git -C ~/.dotfiles log -10 --format='%h %ad %an %s' --date=iso
 | 同上 | Capitalize words automatically | オフ |
 | 同上 | Add period with double-space | オフ |
 | 同上 | Use smart quotes and dashes | オフ |
+| 同上 | Show inline predictive text | オフ |
 
 Key repeat rate と Delay until repeat は、ここでは変えない。画面で選べる最速より速くするため、この節の最後にコマンドで設定する。
 
@@ -192,10 +193,13 @@ Key repeat rate と Delay until repeat は、ここでは変えない。画面�
 | 場所 | 項目 | 設定 |
 | --- | --- | --- |
 | Accessibility > Zoom | Use keyboard shortcuts to zoom | オン |
+| 同上 | Use trackpad gesture to zoom | オン |
+| 同上 | Use scroll gesture with modifier keys to zoom | オン |
+| 同上 | Modifier key for scroll gesture | Control |
 
-画面の拡大と縮小をキーで行う。既定のキーは ⌥⌘8(切り替え)、⌥⌘=(拡大)、⌥⌘-(縮小)。
+画面を拡大、縮小する。既定のキーは ⌥⌘8(切り替え)、⌥⌘=(拡大)、⌥⌘-(縮小)。スクロールでは、⌃ を押しながらスクロールする。
 
-**未確認**: 項目名は [Apple の macOS 27 の案内](https://support.apple.com/guide/mac-help/mh40579/mac)による。MacBook Air の保存された値でオンになっていることを確かめたが、画面は開いていない。
+**未確認**: 項目名は [Apple の macOS 27 の案内](https://support.apple.com/guide/mac-help/mh40579/mac)による。Mac に保存されている値でオンになっていることを確かめたが、画面は開いていない(キーは MacBook Air だけ、トラックパッドとスクロールは Pro と Air の両方)。
 
 #### Trackpad と Mouse
 
@@ -210,7 +214,7 @@ Key repeat rate と Delay until repeat は、ここでは変えない。画面�
 
 **未確認**: Mouse の画面は、マウスをつないでいなかったので見ていない。以前の設定値は `com.apple.scrollwheel.scaling` が 1.7。
 
-**未確認**: Click、Notification Center、Group windows by application は、日本語の画面(macOS 27.3.1)で項目があることを確かめた。英語の画面での名前は確かめていない。
+**未確認**: Click、Notification Center、Group windows by application は、日本語の画面(macOS 27.3.1)で項目があることを確かめた。英語の画面での名前は確かめていない。Keyboard の Show inline predictive text と、Desktop & Dock の Tiled windows have margins は、MacBook Pro に保存されている値(27.3.1)がオフであることを確かめたが、画面は開いていない。
 
 #### Appearance、Desktop & Dock、Menu Bar
 
@@ -222,6 +226,7 @@ Key repeat rate と Delay until repeat は、ここでは変えない。画面�
 | Desktop & Dock | Automatically hide and show the Dock | オン |
 | 同上 | Stage Manager | オン |
 | 同上 | Ask to keep changes when closing documents | オン |
+| 同上(Windows の欄) | Tiled windows have margins | オフ |
 | 同上(Mission Control の欄) | Group windows by application | オン |
 | Desktop & Dock の一番下の **Hot Corners…** | 右下 | –(なし) |
 | Menu Bar > Clock の **Clock Options…** | Show date、Show the day of the week | オン |
