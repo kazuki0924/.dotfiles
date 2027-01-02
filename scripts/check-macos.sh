@@ -25,7 +25,8 @@ check_settings() {
   want "scripts/keyboard.sh(繰り返しが始まるまでの時間)" -g InitialKeyRepeat 10
   want "scripts/keyboard.sh(繰り返しの間隔)" -g KeyRepeat 1
 
-  want "Keyboard > Press globe key to" com.apple.HIToolbox AppleFnUsageType 1
+  want "Keyboard > Press globe key to" com.apple.HIToolbox AppleFnUsageType 0   # 0 は Do Nothing
+  want "Keyboard > Dictation" com.apple.assistant.support "Dictation Enabled" 0 0
   want "Keyboard > Keyboard navigation" -g AppleKeyboardUIMode 2
   want "Keyboard > Keyboard Shortcuts > Function Keys" -g com.apple.keyboard.fnState 1
   local t="Keyboard > Input Sources > Edit"
@@ -49,6 +50,8 @@ check_settings() {
   want "Desktop & Dock > Automatically hide and show the Dock" com.apple.dock autohide 1
   want "Desktop & Dock > Stage Manager" com.apple.WindowManager GloballyEnabled 1
   want "Desktop & Dock > Ask to keep changes when closing documents" -g NSCloseAlwaysConfirmsChanges 1
+  want "Desktop & Dock > Drag windows to left or right edge of screen to tile" com.apple.WindowManager EnableTilingByEdgeDrag 0
+  want "Desktop & Dock > Drag windows to menu bar to fill screen" com.apple.WindowManager EnableTopTilingByEdgeDrag 0
   want "Desktop & Dock > Tiled windows have margins" com.apple.WindowManager EnableTiledWindowMargins 0
   want "Desktop & Dock > Group windows by application" com.apple.dock expose-group-apps 1
   want "Desktop & Dock > Hot Corners(右下)" com.apple.dock wvous-br-corner 1
@@ -58,6 +61,8 @@ check_settings() {
   want "Menu Bar > Clock Options > Display the time with seconds" com.apple.menuextra.clock ShowSeconds 1
   want "Menu Bar > Battery Options > Show Percentage" @com.apple.controlcenter BatteryShowPercentage 1
   want "Menu Bar > Sound" @com.apple.controlcenter Sound 18   # 18 は Always Show
+
+  want "Siri > Requests(声での呼び出し)" com.apple.Siri VoiceTriggerUserEnabled 0 0
 
   want "Finder > General > Hard disks" com.apple.finder ShowHardDrivesOnDesktop 0 0
   want "Finder > General > External disks" com.apple.finder ShowExternalHardDrivesOnDesktop 0

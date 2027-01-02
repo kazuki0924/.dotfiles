@@ -158,7 +158,8 @@ git -C ~/.dotfiles log -10 --format='%h %ad %an %s' --date=iso
 
 | 場所 | 項目 | 設定 |
 | --- | --- | --- |
-| Keyboard | Press 🌐 key to | Change Input Source |
+| Keyboard | Press 🌐 key to | Do Nothing(🌐 は Raycast の音声入力だけに使う。3-9) |
+| Keyboard > Dictation | Dictation(macOS 標準の音声入力) | オフ |
 | Keyboard | Keyboard navigation | オン |
 | Keyboard > Input Sources の **Edit…** | Correct spelling automatically | オフ |
 | 同上 | Capitalize words automatically | オフ |
@@ -183,6 +184,7 @@ Key repeat rate と Delay until repeat は、ここでは変えない。画面�
 | Accessibility | Show Accessibility controls、Turn VoiceOver on or off | |
 | App Shortcuts > All Applications | Show Help menu | |
 
+- 入力ソースの切り替えは ⌃ Space で行う。🌐 キーでは切り替えない。この手順書で決めたほかのショートカットに ⌃ Space はないが、VS Code で補完の候補を出す標準のキーも ⌃ Space で、macOS の側が優先される。候補は入力中に自動で出るほか、⌥ Esc でも出せる。
 - Move left / right a Space は、Mission Control の分類の中にある「Mission Control」の行を開くと出る。
 - Function Keys: **Use F1, F2, etc. keys as standard function keys** をオンにする。
 - Modifier Keys: **Select keyboard** でキーボードを 1 つずつ選び、Caps Lock (⇪) key が **⇪ Caps Lock** になっていることを確かめる。違えば戻す。Caps Lock を hyper にするのは Karabiner なので、ここでは割り当てない。
@@ -226,7 +228,9 @@ Key repeat rate と Delay until repeat は、ここでは変えない。画面�
 | Desktop & Dock | Automatically hide and show the Dock | オン |
 | 同上 | Stage Manager | オン |
 | 同上 | Ask to keep changes when closing documents | オン |
-| 同上(Windows の欄) | Tiled windows have margins | オフ |
+| 同上(Windows の欄) | Drag windows to left or right edge of screen to tile | オフ |
+| 同上 | Drag windows to menu bar to fill screen | オフ |
+| 同上 | Tiled windows have margins | オフ |
 | 同上(Mission Control の欄) | Group windows by application | オン |
 | Desktop & Dock の一番下の **Hot Corners…** | 右下 | –(なし) |
 | Menu Bar > Clock の **Clock Options…** | Show date、Show the day of the week | オン |
@@ -234,7 +238,19 @@ Key repeat rate と Delay until repeat は、ここでは変えない。画面�
 | Menu Bar > Battery の **Battery Options…** | Show Percentage | オン |
 | Menu Bar | Sound | オンにして Always Show |
 
-Dock の並びは、アプリを入れたあとに 3-4 で決める。
+Dock の並びは、アプリを入れたあとに 3-4 で決める。メニューバーに出すアプリは 3-7 で決める。
+
+ウィンドウは Raycast と Hammerspoon で並べるので、端に寄せたときに勝手に並ぶ動作は切る。⌥ を押しながらドラッグすれば、切ったあとでも並べられる(Hold ⌥ key while dragging windows to tile はオンのまま)。
+
+#### Battery と Siri
+
+| 場所 | 項目 | 設定 |
+| --- | --- | --- |
+| Battery > Charging の ⓘ(ノート型だけ) | Charge Limit | 80% |
+| Siri | Requests | 声で呼び出さない(聞き取りをオフ)。Siri そのものはオンのまま |
+
+- 充電の上限は、電源につないだまま使うときの電池の劣化を抑える([公式の説明](https://support.apple.com/102338))。持ち出す前に 100% にしたいときは、メニューバーの電池から **Charge to Full Now** を選ぶ。
+- **未確認**: Battery と Siri の項目、ウィンドウを端に寄せる 2 つの項目、Press 🌐 key to の選択肢は、公式の説明などで確かめた名前で、画面は開いていない。充電の上限は `check-macos.sh` では調べない。
 
 #### Finder とスクリーンショット
 
@@ -359,6 +375,25 @@ macOS 27.3 以降は、「アクセシビリティ」の許可が System & App P
 | Keymapp | 求められたもの | ZSA のキーボードをつなぐと、今のキー配置が表示される。配置はキーボード本体に保存されているので、書き込み直しは不要 |
 | NordVPN | VPN 構成の追加など、求められたもの | 本人がサインインしたあと、接続できる |
 
+#### フルディスクアクセス
+
+**Full Disk Access は、どのアプリにもそのまま許可しない。** 求められたら【本人】が **Choose Folder** を選び、そのアプリに必要なフォルダだけを許可する(macOS 27.3 以降。[公式の説明](https://support.apple.com/en-gb/149699))。どのフォルダが必要か分からなければ、許可せずに先へ進み、動かない機能が出たときに決める。
+
+確認: 【Claude】System Settings > Privacy & Security > Full Disk Access で、オンになっているアプリがない。あれば本人に伝える。
+
+#### メニューバーに出すアプリ
+
+【Claude】System Settings > Menu Bar > **Allow in the Menu Bar** で、次のようにする。開いたことのないアプリは、一覧に出ないことがある。
+
+| 設定 | アプリ |
+| --- | --- |
+| オン | Raycast、DisplayLink Manager、Display Pilot 2、NordVPN |
+| オフ | 上の 4 つのほか、あとから入れたアプリすべて |
+
+オフにしても、アプリは動き続ける。macOS の項目(時計、電池、音など)は 3-2 のとおりで、ここでは変えない。
+
+**未確認**: 画面の名前は[公式の説明](https://support.apple.com/guide/mac-help/mchlad96d366/mac)による。どのアプリが一覧に出るかは、新しい Mac で確かめる。
+
 ### 3-8. KensingtonWorks
 
 1. 【Claude】[公式サイト](https://www.kensington.com/software/kensingtonworks/)を開き、本人の了承を得て Mac 版をダウンロードし、インストーラを開く。
@@ -412,6 +447,22 @@ Launcher の Fallback Commands は、上から次の順にする: Search Files�
 
 Quicklinks は、最初からある Search Google と Search DuckDuckGo だけにする。スニペット、スクリプトのフォルダ、自動で終了するアプリ(Applications > Auto Quit)は登録しない。
 
+#### 音声入力(Dictation)
+
+🌐(fn)キーを、音声入力だけに使う。Air の値ではなく、2027 年 1 月 2 日に本人が決めた値。
+
+1. 【Claude】System Settings > Keyboard の **Press 🌐 key to** が **Do Nothing** になっていることを確かめる。ほかの値だと、macOS が先にキーを受け取る([公式の説明](https://manual.raycast.com/ai/dictation))。
+2. 【本人】Raycast で **Get Started with Dictation** を開き、マイクなど、求められた権限を許可する。
+3. 【Claude】Settings > Dictation > Commands で、音声入力のホットキーを **fn** にする。入力できなければ、本人に頼む。ほかの項目は変えない。
+
+🌐 を押すと始まり、もう一度押すと文字が入る。押し続けて話し、離して終えることもできる。Esc で取り消す。
+
+無料で使えるのは合計 2,000 語までで、続けて使うには Raycast Pro が必要。
+
+確認: 【本人】🌐 を押して日本語で話し、文字が入る。🌐 で入力ソースが変わらない。
+
+**未確認**: この手順はまだ試していない。日本語の精度と、ZSA のキーボードから fn を送れるかも確かめていない。
+
 #### 拡張機能
 
 Raycast の **Store** で、次の 6 つを入れる。拡張機能ごとの設定は変えない。
@@ -463,7 +514,7 @@ Settings > Shortcuts でコマンドを検索し、**Add Hotkey** を押して�
 
 確認: 【Claude】次のとおりになっている。違うものがあれば本人に伝える。
 
-- Settings > Shortcuts の絞り込みで **Hotkey Set** と **Alias Set** を選ぶと、上の表と同じものだけが並ぶ。**Disabled** には何もない
+- Settings > Shortcuts の絞り込みで **Hotkey Set** と **Alias Set** を選ぶと、上の表のものと、音声入力の fn だけが並ぶ。**Disabled** には何もない
 - hyper + A / D と hyper + Return に、Raycast のショートカットが割り当たっていない。Hammerspoon で使うので、あれば Raycast 側を外す
 
 確認: 【本人】Caps Lock + H でウィンドウが左半分に、Caps Lock + 左の Shift + N で次のデスクトップに移る。Quit All Apps と Main は、開いているものを閉じるので試さなくてよい。
@@ -481,7 +532,7 @@ Settings > Shortcuts でコマンドを検索し、**Add Hotkey** を押して�
 2. 【Claude】Settings で Vim モードをオン、不透明度を 80、文字サイズを 13、テーマを OS に合わせる設定にする。
 3. 【本人】専用ウィンドウのホットキーに hyper + T(⌃⌥⌘ T)を入力する。位置は画面の上端にする(Claude は Warp に文字を入力できない)。
 
-### 3-11. サインイン
+### 3-11. サインインと、Chrome、Slack の画面
 
 1. 【本人】Chrome(3-5 でまだなら)、Slack、Notion、Bitwarden、Steam、Discord、NordVPN にサインインする。Chrome は同期をオンにし、既定のブラウザにする。
 2. 【本人】ターミナルで GitHub にログインする。SSH を選ぶと、鍵の作成と登録もできる。
@@ -499,6 +550,30 @@ git config --file ~/.gitconfig.user user.name "名前"
 ```bash
 git config --file ~/.gitconfig.user user.email "メールアドレス"
 ```
+
+#### Chrome
+
+【本人】Claude は Chrome の設定画面を操作できないので、案内に沿って本人が変える。
+
+| 場所 | 項目 | 設定 |
+| --- | --- | --- |
+| Settings > Appearance | Tab position | Vertical |
+| 新しいタブ > Customize Chrome > Toolbar | オンにするボタン | Forward と Developer Tools だけ。ほかはオフ |
+| アドレスバーを右クリック | Always show AI Mode | チェックを外す |
+
+パスワードは Bitwarden で管理するので、Chrome の Password Manager のボタンは出さない。拡張機能の Claude のピン留め(3-5)はそのままにする。
+
+#### Slack
+
+【Claude】ワークスペースごとに、プロフィール写真 > **Preferences** を開いて設定する。
+
+| 場所 | 項目 | 設定 |
+| --- | --- | --- |
+| Navigation | サイドバーに出すタブ | Home、DMs、Activity、To-dos の 4 つだけ。ほかは More に入る |
+| Slack AI | Slackbot を開くキーボードショートカット | 無効。⇧⌘O は、VS Code でファイル内のシンボルを探すキーと重なる |
+| メニューバーの Slack のアイコンを右クリック | アイコンを隠す項目 | 隠す。3-7 でオフにして、もう出ていなければ何もしない |
+
+**未確認**: Chrome と Slack の項目は、2027 年 1 月 2 日に公式の説明などで確かめたもので、画面は開いていない。Slack のタブの名前は、ワークスペースのプランで変わることがある。
 
 ### 3-12. ディスクの暗号化(FileVault)
 
