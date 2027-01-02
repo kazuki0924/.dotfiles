@@ -38,8 +38,12 @@
 | hyper + Z | 左に Chrome、右に Claude を並べる(配置「Main」)。**ほかのウィンドウは閉じる** | Raycast |
 | hyper + Q | **全アプリを終了する** | Raycast |
 | hyper + T | 専用ウィンドウを画面の上端に出す | Warp |
+| hyper + C | Chrome を手前に出す。もう一度押すと、直前のアプリに戻る | Hammerspoon |
+| hyper + B | Chrome で見ているページを icebox に入れる。かな入力のときや PDF でも使える | Hammerspoon |
+| hyper + G / E | GitHub、Gmail のタブへ移る。なければ開く | Hammerspoon |
+| hyper + F | 全部のウィンドウから Chrome のタブを探す | Raycast |
 
-空いている文字: B、C、E、F、G、I、O、S、U、V、W、X、Y。数字もすべて空いています。
+空いている文字: I、O、S、U、V、W、X、Y。数字もすべて空いています。
 
 ## 文字の入力
 
@@ -135,7 +139,7 @@ Vim のようなキーで操作します。よく使うものだけを載せま�
 
 ## まだ実機で確かめていないもの
 
-hyper + Return での 3 画面への配置、Karabiner の hyper で Raycast のショートカットが動くこと、🌐 での音声入力。確かめたら、ここから消します。
+hyper + C / B / G / E / F での Chrome の操作、hyper + Return での 3 画面への配置、Karabiner の hyper で Raycast のショートカットが動くこと、🌐 での音声入力。確かめたら、ここから消します。
 
 ## 割り当てを変えるとき
 
