@@ -284,7 +284,7 @@ macOS 27.3 以降は、「アクセシビリティ」の許可が System & App P
 
 | アプリ | 本人が許可するもの | 【Claude】設定と確認 |
 | --- | --- | --- |
-| Karabiner-Elements | 入力監視、バックグラウンド実行、ドライバの機能拡張 | 左の ⌘ 単押しで英数、右の ⌘ 単押しでかな、Caps Lock が hyper(⌃⌥⇧⌘)、右の Shift が Caps Lock になる |
+| Karabiner-Elements | 入力監視、バックグラウンド実行、ドライバの機能拡張 | 左の ⌘ 単押しで英数、右の ⌘ 単押しでかな、Caps Lock が hyper(⌃⌥⌘)、右の Shift が Caps Lock になる |
 | Hammerspoon | アクセシビリティ | Launch Hammerspoon at login をオンにする。ウィンドウを切り替えると英字入力に戻る。複数の画面があれば、hyper + A / D で左 / 右の画面と中身が入れ替わる |
 | DisplayLink Manager | 画面収録 | ログイン時の起動をオンにする。外部モニターが映る |
 | Display Pilot 2 | 求められたもの | モニターが認識される |
@@ -301,25 +301,117 @@ macOS 27.3 以降は、「アクセシビリティ」の許可が System & App P
 
 設定ファイルは引き継がず、Claude が computer use で 1 から設定します。値は **MacBook Air の設定を正**とします。
 
-1. 【Claude】Raycast を開く(`open -a Raycast`)。computer use の使用許可を求めるときに「見つからない」と出たら、Raycast のウィンドウを開いてからもう一度求める。
-2. 【本人】最初の画面の **Get Started** を押し(利用規約への同意を兼ねる)、求められた macOS の権限を許可する。
-3. 【Claude】Settings > About で 2 系であることを確かめ、下の値を設定する。
-   - ショートカットとエイリアスは Settings > Shortcuts で設定する。コマンドを検索し、**Record Hotkey** を押してキーを入力するか、**Add Alias** に文字を入力する([公式の説明](https://manual.raycast.com/command-aliases-and-hotkeys))。
-4. 【本人】サインインが必要な拡張機能にサインインする。
+**2027 年 1 月 2 日に、MacBook Air(macOS 27.3.1、Raycast 2.18.1)の設定画面で確かめた値です。**
 
-**未確定**: MacBook Air の起動キー、ショートカット、エイリアス、拡張機能などの値は、Air の設定を確かめてからここに書く。
+1. 【Claude】Raycast を開く(`open -a Raycast`)。
+2. 【本人】最初の画面の **Get Started** を押し(利用規約への同意を兼ねる)、求められた macOS の権限を許可する。そのあと Raycast を開いて ⌘ , を押し、設定画面を開いたままにする。
+   - 設定画面を開いていないと、Claude が Raycast の使用許可を求めるときに「見つからない」と出る。
+3. 【Claude】Settings > About で 2 系であることを確かめ、下の「本体の設定」から順に設定する。表にない項目は変えない。
+4. 【本人】Linear と Slack の拡張機能を最初に使うときに、サインインする。
+
+#### 本体の設定
+
+| 場所 | 項目 | 設定 |
+| --- | --- | --- |
+| General | Open at Login | オン |
+| General | Show In Menu Bar | オン |
+| General | Raycast Hotkey | ⌥ Space |
+| General | Follow System Appearance | オン(Dark Theme は Raycast Dark、Light Theme は Raycast Light) |
+| General | Interface Size | いちばん小さい Aa |
+| General | Window Mode | Expanded |
+| Launcher | Show Raycast on | Screen containing mouse |
+| Launcher | Pop to Root Search | After 90 seconds |
+| Launcher | Root Search Sensitivity | Medium |
+| Launcher | Include Files in Root Search | オン |
+| Launcher | Include File Content search results in Root Search、Include Contacts in Root Search | オフ |
+| Keyboard | Escape Key Behavior | Navigate back or close window |
+| Keyboard | Escape Key Closes Window | オン |
+| Keyboard | Auto-switch Input Source | Unicode Hex Input(Air では ABC。3-6 で ABC を入れないので、代わりの英字入力にする) |
+| Keyboard | Navigation Bindings | Vim Motions (^H, ^L, ^K, ^J) |
+| Keyboard | Page Navigation Keys | Square Brackets |
+| Keyboard | Hyper Key | None(Air では Caps Lock。この手順書では Karabiner が同じ役割をする) |
+| Cloud Sync | 右上のスイッチ | オフ |
+| Advanced | Window Activation Behavior | Move to Active Space |
+| Advanced | Favicon Provider | Raycast |
+| Advanced | Scheduled Backup | None |
+| Clipboard History | Keep history for | 1 Week |
+| Clipboard History | Disabled Applications | Keychain Access、Passwords |
+| Window Management | Window Gap、Screen Gap | None |
+| Window Management | Cycling | Cycle ½, ⅔, and ⅓ |
+| Window Management | Respect Stage Manager | オフ |
+
+Launcher の Fallback Commands は、上から次の順にする: Search Files、Store、Define Word、Search Google、Search Snippets、Ask Calendar、Ask Raycast Focus、Ask Weather、Ask Location、Search DuckDuckGo、Search Menu Bar Items、Ask Browser、AI Chat、Search Emoji & Symbols、Ask Selected Text、Translate。
+
+Quicklinks は、最初からある Search Google と Search DuckDuckGo だけにする。スニペット、スクリプトのフォルダ、自動で終了するアプリ(Applications > Auto Quit)は登録しない。
+
+#### 拡張機能
+
+Raycast の **Store** で、次の 6 つを入れる。拡張機能ごとの設定は変えない。
+
+- [Color Picker](https://www.raycast.com/thomas/color-picker)
+- [Google Chrome](https://www.raycast.com/Codely/google-chrome)
+- [Kill Process](https://www.raycast.com/rolandleth/kill-process)
+- Linear
+- Slack
+- Warp
+
+#### ウィンドウの配置「Main」
+
+Settings > Window Management > **Create Layout** で作る。
+
+| 項目 | 設定 |
+| --- | --- |
+| Name | Main |
+| Google Chrome | Size は W 50%、H 100%。Position は左端の中央(center-left) |
+| Claude | Size は W 50%、H 100%。Position は右端の中央(center-right) |
+| Argument、Offset | どちらのウィンドウも None と 0 |
+| Other Windows | **Close**。使うと、ほかのウィンドウが閉じる |
+| Use preferred gap settings | オフ |
+
+#### ショートカットとエイリアス
+
+Settings > Shortcuts でコマンドを検索し、**Add Hotkey** を押してキーを入力する。エイリアスは **Alias** の欄に入力する([公式の説明](https://manual.raycast.com/command-aliases-and-hotkeys))。hyper は ⌃⌥⌘ のこと。Claude が入力するときは、Caps Lock ではなく ⌃⌥⌘ を押す。
+
+| コマンド | ショートカット | エイリアス |
+| --- | --- | --- |
+| Clipboard History | ⇧⌘ V | |
+| Search Emoji & Symbols | ⌃⌘ Space | |
+| Left Half | hyper + H | |
+| Bottom Half | hyper + J | |
+| Top Half | hyper + K | |
+| Right Half | hyper + L | |
+| Almost Maximize | hyper + M | |
+| Reasonable Size | hyper + R | |
+| Main(上で作った配置) | hyper + Z | |
+| Move to Next Display | hyper + N | |
+| Move to Previous Display | hyper + P | |
+| Move to Next Space | ⇧ + hyper + N | |
+| Move to Previous Space | ⇧ + hyper + P | |
+| Quit All Apps | hyper + Q | q |
+| Claude(アプリ) | | c |
+| Raycast Notes | | n |
+
+画面の上に出る **Suggested Hotkeys** は追加しない。
 
 確認: 【Claude】次のとおりになっている。違うものがあれば本人に伝える。
 
-- Settings > Shortcuts の絞り込みで **Hotkey Set** と **Alias Set** を選ぶと、上の値と同じものだけが並ぶ
+- Settings > Shortcuts の絞り込みで **Hotkey Set** と **Alias Set** を選ぶと、上の表と同じものだけが並ぶ。**Disabled** には何もない
 - hyper + A / D と hyper + Return に、Raycast のショートカットが割り当たっていない。Hammerspoon で使うので、あれば Raycast 側を外す
-- Settings > Keyboard > Hyper Key が None。Caps Lock を hyper にするのは Karabiner なので、両方で設定するとぶつかる
+
+確認: 【本人】Caps Lock + H でウィンドウが左半分に、Caps Lock + 左の Shift + N で次のデスクトップに移る。Quit All Apps と Main は、開いているものを閉じるので試さなくてよい。
+
+画面の操作で分かっていること:
+
+- 設定画面を見る、分類を切り替える、絞り込むことは、Raycast を裏に置いたままできる。絞り込みの一覧は、矢印キーと Return で選ぶ。裏に置いたままのクリックでは選べなかった。
+- 配置を編集する画面は、裏に置いたままではボタンが効かない。前面に出して操作する。
+- **未確認**: 新しい Mac でこの手順のとおりに設定すること、ショートカットの入力欄に Claude がキーを入れられること、Karabiner の hyper で Raycast のショートカットが動くことは、まだ試していない。Claude が入力できなければ、本人に頼む。
+- **未確認**: Almost Maximize などコマンドごとの細かい設定、General > Region、お気に入り(Favorites)は、Air で見ていない。
 
 ### 3-10. Warp
 
 1. 【本人】サインインする。
 2. 【Claude】Settings で Vim モードをオン、不透明度を 80、文字サイズを 13、テーマを OS に合わせる設定にする。
-3. 【本人】専用ウィンドウのホットキーに ⌃⌥⇧⌘ T を入力する。位置は画面の上端にする(Claude は Warp に文字を入力できない)。
+3. 【本人】専用ウィンドウのホットキーに hyper + T(⌃⌥⌘ T)を入力する。位置は画面の上端にする(Claude は Warp に文字を入力できない)。
 
 ### 3-11. サインイン
 
@@ -411,7 +503,7 @@ Mac の画面でできる設定は、スクリプトでは変えません。ど�
 | --- | --- |
 | `~/.zshrc` | [zsh](zsh/zshrc) の履歴、補完、エイリアス。Homebrew と Rancher Desktop のコマンドを使えるようにする |
 | `~/.gitconfig`、`~/.gitignore_global` | [git の設定](git/config)と、すべてのリポジトリで無視するファイル。名前とメールアドレスは入れず、`~/.gitconfig.user` から読む |
-| `~/.config/karabiner` | [Karabiner](karabiner/karabiner.json)。Caps Lock を hyper に、右 Shift を Caps Lock に、左右の ⌘ の単押しを英数とかなにする。Esc と ⌃[ では英数にも切り替える |
+| `~/.config/karabiner` | [Karabiner](karabiner/karabiner.json)。Caps Lock を hyper(⌃⌥⌘)に、右 Shift を Caps Lock に、左右の ⌘ の単押しを英数とかなにする。Esc と ⌃[ では英数にも切り替える |
 | `~/.hammerspoon` | 下の Hammerspoon のスクリプト |
 | VS Code Insiders の `settings.json`、`keybindings.json`、`snippets` | [エディタの設定](vscode/settings.json)、Vim と補完がぶつからないための[キー割り当て](vscode/keybindings.json)、シェルスクリプトの定型文 |
 
@@ -437,7 +529,7 @@ macOS の更新で効かなくなったら、画面の Key repeat rate と Delay
 
 ### scripts/check-repos.sh: 消去する前の確認
 
-0-3 で使います。ホームフォルダの中から Git のリポジトリを探し(7 階層まで)、この Mac にしかない作業があるものだけを表示します。
+0-2 で使います。ホームフォルダの中から Git のリポジトリを探し(7 階層まで)、この Mac にしかない作業があるものだけを表示します。
 
 - 調べること: コミットしていない変更、stash、push していないコミット、リモートから今も取得できるか
 - 調べない場所: `Library`、`node_modules`、エディタの拡張機能など、ツールが自動で取得したフォルダ

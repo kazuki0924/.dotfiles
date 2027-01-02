@@ -9,8 +9,8 @@ hs.hotkey.bind('cmd', 'h', nil, function()
 end)
 
 -- hyper + A / D で、今いる画面の中身を左 / 右の画面と入れ替える
--- hyper は Caps Lock。Karabiner が ⌃⌥⇧⌘ に変える
-local hyper = { 'ctrl', 'alt', 'shift', 'cmd' }
+-- hyper は Caps Lock。Karabiner が ⌃⌥⌘ に変える。⇧ を含めないのは、Raycast で ⇧ + hyper を別のショートカットに使うため
+local hyper = { 'ctrl', 'alt', 'cmd' }
 local swapScreens = require('swap_screens')
 hs.hotkey.bind(hyper, 'a', function() swapScreens.swap('toWest') end)
 hs.hotkey.bind(hyper, 'd', function() swapScreens.swap('toEast') end)

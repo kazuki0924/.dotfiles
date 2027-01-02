@@ -16,7 +16,7 @@
                 },
                 "rules": [
                     {
-                        "description": "Caps Lock を hyper(⌃⌥⇧⌘)にする。右 Shift は Caps Lock にする",
+                        "description": "Caps Lock を hyper(⌃⌥⌘)にする。右 Shift は Caps Lock にする",
                         "manipulators": [
                             {
                                 "from": {
@@ -29,11 +29,10 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "left_shift",
+                                        "key_code": "left_command",
                                         "modifiers": [
                                             "left_control",
-                                            "left_option",
-                                            "left_command"
+                                            "left_option"
                                         ]
                                     }
                                 ],
