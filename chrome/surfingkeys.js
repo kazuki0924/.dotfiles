@@ -3,12 +3,12 @@
 // 変えたら、開いているページを 2 回読み込み直すと反映される(1 回目で読み込み、2 回目から動く)。
 
 // 仕分け前のブックマークを入れるフォルダの名前
-const STAGING = 'stg';
+const STAGING = 'icebox';
 
 const say = (message) => api.Front.showBanner(message, 2000);
 const call = (action, args) => new Promise((resolve) => api.RUNTIME(action, args, resolve));
 
-// 今のページを、フォルダを選ばずに stg へ入れる。タブがグループに入っていれば、stg の中の
+// 今のページを、フォルダを選ばずに icebox へ入れる。タブがグループに入っていれば、icebox の中の
 // グループと同じ名前のフォルダへ入れる(なければ作る)。ブックマークに残っていれば true を返す。
 // 標準の ab は、登録済みのページだと元のブックマークを消して作り直すので、こちらは登録済みなら何もしない
 async function stage() {
@@ -38,10 +38,10 @@ async function stage() {
   return Boolean(bookmark);
 }
 
-api.mapkey('aa', '#8Bookmark current page to stg', stage);
+api.mapkey('aa', '#8Bookmark current page to icebox', stage);
 
 // ブックマークに残せたときだけ閉じる
-api.mapkey('ax', '#8Bookmark current page to stg and close tab', async () => {
+api.mapkey('ax', '#8Bookmark current page to icebox and close tab', async () => {
   if (!(await stage())) return;
   api.RUNTIME.repeats = 1; // 閉じるタブの数。版によっては初期値がないので、必ず 1 つだけにする
   api.RUNTIME('closeTab');
