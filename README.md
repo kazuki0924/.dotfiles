@@ -355,6 +355,30 @@ Claude は、本人がサインインしているアカウントのまま操作�
 
 **未確認**: ほかの Mac では、2027 年 1 月 2 日に Code タブから Claude in Chrome でページを開いて読めた。新しい Mac に入れる手順は公式の説明をもとに書いたもので、まだ試していない。
 
+#### Remote Control で使うフォルダ
+
+ほかの端末やプロジェクトのスレッドから、この Mac でコマンドを実行できるようにするための設定です([公式の説明](https://code.claude.com/docs/en/desktop#choose-what-remote-control-does))。使わない Mac では飛ばします。
+
+1. 【Claude】`mkdir -p ~/Repositories ~/tempdir` で、初めからはないフォルダを作る。
+2. 【本人】Claude のデスクトップアプリで Settings > Claude Code > Remote Control を開き、**Continue and start new sessions** を選ぶ。**Add folder** で次の 6 つを追加する。MacBook Air の 2027 年 1 月 3 日時点の一覧と同じ。
+
+   | 追加するフォルダ |
+   | --- |
+   | `~/Applications` |
+   | `~/Desktop` |
+   | `~/Documents` |
+   | `~/Downloads` |
+   | `~/Repositories` |
+   | `~/tempdir` |
+
+- 本人が行うのは、computer use では Claude のアプリ自身を操作できず、Claude が使える範囲を Claude が広げないため。
+- 追加したフォルダは、Claude が信頼済みとして扱う。ホームフォルダは、鍵などの関係のないファイルも入るので追加しない。
+- フォルダを増やしたり減らしたりしたら、この表も直す。
+
+確認: 【Claude】スレッドの端末の一覧に、この Mac の 6 つのフォルダが出ている。Mac が起きていて、Claude のアプリが開いている間だけ出る。
+
+**未確認**: 選択肢の名前は公式の説明のもので、MacBook Air の画面ではまだ見比べていない。
+
 ### 3-6. 入力ソース
 
 【Claude】System Settings > Keyboard > Input Sources を開き、次の 2 つだけにする。
@@ -616,7 +640,8 @@ fdesetup status
    - **Accessibility**
    - **Screen Recording**
 3. Claude in Chrome を使わないなら、Chrome で `chrome://extensions` を開き、**Claude** をオフにする。
-4. 次に Code タブを使うときは、ホームフォルダではなく、作業するプロジェクトのフォルダを選ぶ。ホームフォルダだと、鍵などの関係のないファイルも読める範囲に入る。
+4. Remote Control を使わないなら、Claude の Settings > Claude Code > Remote Control を **Off** にする。
+5. 次に Code タブを使うときは、ホームフォルダではなく、作業するプロジェクトのフォルダを選ぶ。ホームフォルダだと、鍵などの関係のないファイルも読める範囲に入る。
 
 確認: 【本人】System Settings の 3 つの一覧で、Claude がオフになっているか、載っていない。
 
