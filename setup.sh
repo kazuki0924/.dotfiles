@@ -37,12 +37,15 @@ link() {
 # すでに読み込んでいれば、書き足された内容ごとそのまま残す
 own() {
   local dst="$1" src="$DIR/$2" kind="$2"
+  mkdir -p "$(dirname "$dst")"
   if [[ -f "$dst" && ! -L "$dst" ]] && loads "$dst" "$src" "$kind"; then return; fi
   if [[ "$(readlink "$dst" 2>/dev/null)" == "$src" ]]; then rm "$dst"   # 以前の setup.sh が作ったリンク
   elif [[ -e "$dst" || -L "$dst" ]]; then mv "$dst" "$dst.bak.$(date +%Y%m%d%H%M%S)"; fi
-  echo "# この Mac だけの設定を書くファイル。公開リポジトリには入らない。共通の設定は次で読み込む" > "$dst"
+  local note="この Mac だけの設定を書くファイル。公開リポジトリには入らない。共通の設定は次で読み込む"
+  case "$kind" in *.js) echo "// $note" ;; *) echo "# $note" ;; esac > "$dst"
   case "$kind" in
     git/config) git config --file "$dst" include.path "$src" ;;
+    *.js) printf 'require("%s")\n' "$src" >> "$dst" ;;
     *) printf 'source %q\n' "$src" >> "$dst" ;;
   esac
   echo "作成: $dst"
@@ -51,6 +54,7 @@ own() {
 loads() {
   case "$3" in
     git/config) git config --file "$1" --get-all include.path | grep -Fx -- "$2" >/dev/null ;;
+    *.js) grep -Fx -- "require(\"$2\")" "$1" >/dev/null ;;
     *) grep -Fx -- "$(printf 'source %q' "$2")" "$1" >/dev/null ;;
   esac
 }
@@ -61,7 +65,7 @@ step_link() {
   own "$HOME/.gitconfig" git/config
   link git/ignore "$HOME/.gitignore_global"
   link karabiner "$HOME/.config/karabiner"      # Karabiner はフォルダごとリンクする必要がある
-  link hammerspoon "$HOME/.hammerspoon"
+  own "$HOME/.config/Hammerspoon2/init.js" hammerspoon/compiled/init.js
   link vscode/settings.json "$user/settings.json"
   link vscode/keybindings.json "$user/keybindings.json"
   link vscode/snippets "$user/snippets"

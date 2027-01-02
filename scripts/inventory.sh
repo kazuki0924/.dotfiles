@@ -112,7 +112,7 @@ extensions() {
   ls "$HOME/Library/Fonts" /Library/Fonts 2>/dev/null | grep -iE '\.(ttf|otf|ttc)$' | sort -u | lines font
   ls "$HOME/Library/LaunchAgents" /Library/LaunchAgents /Library/LaunchDaemons 2>/dev/null | grep '\.plist$' | sort -u | lines startup
   pmset -g custom 2>/dev/null | sed -E 's/^ +//; s/ +/ /g' | awk '/Power:$/{s=$1;next} NF{print s, $0}' | grep -v hibernatefile | lines power
-  for f in .dotfiles .zshrc .gitconfig .config/karabiner .hammerspoon; do
+  for f in .dotfiles .zshrc .gitconfig .config/karabiner .config/Hammerspoon2; do
     if [[ -L "$HOME/$f" ]]; then echo "$f = リンク"; elif [[ -e "$HOME/$f" ]]; then echo "$f = あり"; else echo "$f = なし"; fi
   done | lines config
 } > "$OUT"

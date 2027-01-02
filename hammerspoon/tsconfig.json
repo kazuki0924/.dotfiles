@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2025",
+    "lib": ["ES2025"],
+    "module": "commonjs",
+    "rootDir": "src",
+    "outDir": "compiled",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noEmitOnError": true,
+    "skipLibCheck": true,
+    "types": []
+  },
+  // 型の定義は、入っているアプリのものを使う
+  "files": ["/Applications/Hammerspoon 2.app/Contents/Resources/hammerspoon.d.ts"],
+  "include": ["src"]
+}

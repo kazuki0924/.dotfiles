@@ -298,7 +298,7 @@ Dock の並びは、アプリを入れたあとに 3-4 で決める。メニュ�
 
 ### 3-4. 設定ファイル、拡張機能、Dock
 
-1. 【Claude】zsh と git の設定を読み込むファイルを作り、Karabiner、Hammerspoon、VS Code Insiders の設定をリンクし、VS Code の拡張機能を入れる。元からあるファイルは `.bak` を付けて残る。
+1. 【Claude】zsh、git、Hammerspoon 2 の設定を読み込むファイルを作り、Karabiner、VS Code Insiders の設定をリンクし、VS Code の拡張機能を入れる。元からあるファイルは `.bak` を付けて残る。
 
 ```bash
 ~/.dotfiles/setup.sh link vscode
@@ -329,7 +329,7 @@ VS Code に入れる拡張機能は、次の 2 つだけです([extensions.txt](
 
 確認: 【Claude】次のとおりになっている。
 
-- `ls -ld ~/.hammerspoon ~/.config/karabiner` のリンク先が `~/.dotfiles` になっている。
+- `ls -ld ~/.config/karabiner` のリンク先が `~/.dotfiles` になっていて、`cat ~/.config/Hammerspoon2/init.js` に `require` の行がある。
 - `ls -l ~/.zshrc ~/.gitconfig` がリンクではなく普通のファイルで、`git config --global --includes init.defaultBranch` が `main` と表示する。
 - `~/.dotfiles/scripts/check-macos.sh dock` の差が 0 件。
 
@@ -373,11 +373,13 @@ macOS 27.3 以降は、「アクセシビリティ」の許可が System & App P
 | アプリ | 本人が許可するもの | 【Claude】設定と確認 |
 | --- | --- | --- |
 | Karabiner-Elements | 入力監視、バックグラウンド実行、ドライバの機能拡張 | 左の ⌘ 単押しで英数、右の ⌘ 単押しでかな、Caps Lock が meh(⌃⌥⌘)、左の ⇧ + Caps Lock が hyper(⌃⌥⇧⌘)、右の Shift が Caps Lock になる |
-| Hammerspoon | アクセシビリティ | Launch Hammerspoon at login をオンにする。ウィンドウを切り替えると英字入力に戻る。複数の画面があれば、meh + A / D で左 / 右の画面と中身が入れ替わる |
+| Hammerspoon 2 | アクセシビリティ。macOS 27.3.1 では許可できない[不具合](https://github.com/Hammerspoon/Hammerspoon2/issues/686)の報告がある(下に書く) | 設定(⌘,)でログイン時の起動をオンにする。ウィンドウを切り替えると英字入力に戻る。複数の画面があれば、meh + A / D で左 / 右の画面と中身が入れ替わる |
 | DisplayLink Manager | 画面収録 | ログイン時の起動をオンにする。外部モニターが映る |
 | Display Pilot 2 | 求められたもの | モニターが認識される |
 | Keymapp | 求められたもの | ZSA のキーボードをつなぐと、今のキー配置が表示される。配置はキーボード本体に保存されているので、書き込み直しは不要 |
 | NordVPN | VPN 構成の追加など、求められたもの | 本人がサインインしたあと、接続できる |
+
+Hammerspoon 2 がアクセシビリティの一覧に出てこなければ、System & App Protection Override の一覧を見て、なければ + で `/Applications/Hammerspoon 2.app` を足す。それでも許可できなければ、上の不具合のページで対処を確かめる。許可がないと、英字入力への切り替えと、meh + A / D、3 枚に配置する meh + Return は動かない。
 
 #### フルディスクアクセス
 
@@ -674,7 +676,7 @@ Mac の画面でできる設定は、スクリプトでは変えません。ど�
 | `~/.gitconfig` | 読み込むだけの普通のファイル | [git の設定](git/config)。名前とメールアドレスは入れず、`~/.gitconfig.user` から読む |
 | `~/.gitignore_global` | リンク | [すべてのリポジトリで無視するファイル](git/ignore) |
 | `~/.config/karabiner` | リンク | [Karabiner](karabiner/karabiner.json)。Caps Lock を meh(⌃⌥⌘)に(左の ⇧ と一緒なら hyper(⌃⌥⇧⌘))、右 Shift を Caps Lock に、左右の ⌘ の単押しを英数とかなにする。Esc と ⌃[ では英数にも切り替える |
-| `~/.hammerspoon` | リンク | 下の Hammerspoon のスクリプト |
+| `~/.config/Hammerspoon2/init.js` | 読み込むだけの普通のファイル | 下の Hammerspoon のスクリプト |
 | VS Code Insiders の `settings.json`、`keybindings.json`、`snippets` | リンク | [エディタの設定](vscode/settings.json)、Vim と補完がぶつからないための[キー割り当て](vscode/keybindings.json)、シェルスクリプトの定型文 |
 
 `~/.zshrc` と `~/.gitconfig` をリンクにしないのは、アプリのインストーラや `git config --global` が、トークンやメールアドレスを書き足すことがあるためです。リンクだと、それがこの公開リポジトリに入ります。普通のファイルなら、その Mac に残るだけです。以前の `setup.sh` が作ったリンクは、`setup.sh link` をもう一度実行すると普通のファイルに置き換わります。
@@ -726,17 +728,25 @@ macOS の更新で効かなくなったら、画面の Key repeat rate と Delay
 
 ### Hammerspoon のスクリプト
 
-ログイン中ずっと動き、次のときだけ働きます。
+Hammerspoon 2 で動かします。ログイン中ずっと動き、次のときだけ働きます。
 
 | ファイル | いつ | すること |
 | --- | --- | --- |
-| [init.lua](hammerspoon/init.lua) | ウィンドウを切り替えたとき | 入力ソースを英字(Unicode Hex Input)に戻す |
+| [init.ts](hammerspoon/src/init.ts) | ウィンドウを切り替えたとき | 入力ソースを英字(Unicode Hex Input)に戻す |
 | 同上 | ⌘H を押したとき | 代わりに F20 を送り、アプリが隠れないようにする |
-| [swap_screens.lua](hammerspoon/swap_screens.lua) | meh + A / D | 今いる画面のウィンドウを、左 / 右の画面のものとまるごと入れ替える。フルスクリーンのウィンドウがあれば、何もせずに知らせる |
-| [start_work.lua](hammerspoon/start_work.lua) | meh + Return | 開いているアプリを終了し、作業用のアプリを並べる(次の節) |
-| [chrome.lua](hammerspoon/chrome.lua) | meh + C / B / G / E | Chrome を手前に出す、見ているページを icebox に入れる、GitHub と Gmail のタブへ移る |
+| [swap_screens.ts](hammerspoon/src/swap_screens.ts) | meh + A / D | 今いる画面のウィンドウを、左 / 右の画面のものとまるごと入れ替える。フルスクリーンのウィンドウがあれば、何もせずに知らせる |
+| [start_work.ts](hammerspoon/src/start_work.ts) | meh + Return | 開いているアプリを終了し、作業用のアプリを並べる(次の節) |
+| [chrome.ts](hammerspoon/src/chrome.ts) | meh + C / B / G / E | Chrome を手前に出す、見ているページを icebox に入れる、GitHub と Gmail のタブへ移る |
 
-失敗を画面で知らせ、1 つの失敗でほかのキーまで使えなくならないようにする部分は、[guard.lua](hammerspoon/guard.lua) にまとめてあります。キーを足すときは、init.lua の `guard.section` の中に `guard.bind` で足します。
+失敗を画面で知らせ、1 つの失敗でほかのキーまで使えなくならないようにする部分は、[guard.ts](hammerspoon/src/guard.ts) にまとめてあります。キーを足すときは、init.ts の `guard.section` の中に `guard.bind` で足します。
+
+TypeScript で書き、Hammerspoon 2 が読む JavaScript([hammerspoon/compiled](hammerspoon/compiled))に変換して、両方を commit します。変換後のものがリポジトリにあるので、使うだけの Mac に Node.js は要りません。`hammerspoon/src` を直したら、Node.js がある環境で次を実行し、型の間違いがなければ変換されます。`compiled` は直接直しません。型の定義には Hammerspoon 2 のアプリに入っているものを使うので、アプリが入っている Mac で実行します。
+
+```bash
+npx --yes --package typescript@7 tsc --project ~/.dotfiles/hammerspoon
+```
+
+変換したら、メニューバーの Hammerspoon 2 のアイコンから Reload Config を選びます。
 
 うまく動かなかったときの動作:
 
@@ -747,17 +757,18 @@ macOS の更新で効かなくなったら、画面の Key repeat rate と Delay
 | 一部のウィンドウを動かせない、配置できない | ほかのウィンドウは動かし、できなかったアプリの名前を知らせる |
 | 途中で想定外のエラーが起きる | 中止して知らせる。次に押せば、また動く |
 | 設定の一部を読み込めない、キーを登録できない | 使えない機能の名前を知らせる。ほかのキーは使える |
-| Hammerspoon が起動していない | **知らせる方法がなく、キーを押しても何も起きない。** メニューバーにアイコンがなければ、Hammerspoon を開く |
+| 以前の Hammerspoon(1 系)も動いている | 同じキーを取り合うので、キーを登録せずに知らせる |
+| Hammerspoon 2 が起動していない | **知らせる方法がなく、キーを押しても何も起きない。** メニューバーにアイコンがなければ、Hammerspoon 2 を開く |
 
-詳しいエラーは、メニューバーの Hammerspoon アイコンの Console に残ります。許可があるのにウィンドウを読み取れないと出たら、Mac を再起動します。読み取れない状態が再起動まで続いた[例](https://github.com/jfarcand/mirroir-mcp/issues/101)が、ほかのアプリで報告されています。
+詳しいエラーは、メニューバーの Hammerspoon 2 のアイコンの Console に残ります。許可があるのにウィンドウを読み取れないと出たら、Mac を再起動します。読み取れない状態が再起動まで続いた[例](https://github.com/jfarcand/mirroir-mcp/issues/101)が、ほかのアプリで報告されています。
 
-chrome.lua のキーを初めて使うと、Hammerspoon が Chrome を操作してよいか macOS が聞くので、【本人】が許可する。あとから変えるときは、System Settings > Privacy & Security > Automation を開く。サイトを足すときは、init.lua に 1 行足す。
+chrome.ts のキーを初めて使うと、Hammerspoon 2 が Chrome を操作してよいか macOS が聞くので、【本人】が許可する。あとから変えるときは、System Settings > Privacy & Security > Automation を開く。サイトを足すときは、init.ts に 1 行足す。
 
-**未確認**: chrome.lua は、Lua の部分だけを Linux で確かめた。Chrome を操作する部分は、Mac で試していない。
+**未確認**: Hammerspoon 2 では、macOS の代わりになる模擬の環境で、失敗したときの動作も含めて確かめただけで、実機ではまだ動かしていない。
 
 ## 作業を始めるとき(meh + Return)
 
-meh(Caps Lock)+ Return を押すと、Hammerspoon が次を続けて行います。処理は [start_work.lua](hammerspoon/start_work.lua) にあります。
+meh(Caps Lock)+ Return を押すと、Hammerspoon が次を続けて行います。処理は [start_work.ts](hammerspoon/src/start_work.ts) にあります。
 
 1. 開いているアプリをすべて終了する。Claude やターミナルも終了するので、実行中の作業は止まる。
    - 強制終了はしない。保存の確認が出たアプリは返事を待ち、60 秒たっても終わらなければ開いたまま残して進む。
@@ -779,7 +790,7 @@ meh(Caps Lock)+ Return を押すと、Hammerspoon が次を続けて行います
 
 ## 設定を変えたとき
 
-VS Code Insiders、Karabiner、Hammerspoon の設定はリンクなので、変更はそのままこのリポジトリに反映されます。zsh と git の共通の設定は、[zsh/zshrc](zsh/zshrc) と [git/config](git/config) を直します。`~/.zshrc` と `~/.gitconfig` に書いたものは、その Mac だけの設定です。
+VS Code Insiders と Karabiner の設定はリンクなので、変更はそのままこのリポジトリに反映されます。zsh と git の共通の設定は、[zsh/zshrc](zsh/zshrc) と [git/config](git/config) を直します。Hammerspoon の設定は、[hammerspoon/src](hammerspoon/src) を直して[変換します](#hammerspoon-のスクリプト)。`~/.zshrc`、`~/.gitconfig`、`~/.config/Hammerspoon2/init.js` に書いたものは、その Mac だけの設定です。
 
 ### 変更を push する
 
@@ -809,6 +820,8 @@ git -C ~/.dotfiles diff HEAD...origin/main
 ```bash
 git -C ~/.dotfiles merge --ff-only origin/main
 ```
+
+以前の Hammerspoon(1 系)を使っている Mac では、取り込むと `~/.hammerspoon` のリンク先がなくなるので、`~/.dotfiles/setup.sh apps link` で Hammerspoon 2 を入れます。1 系を終了してから Hammerspoon 2 を開き、[アプリの許可](#3-7-アプリの許可)をします。動くのを確かめたら、1 系のアプリと `~/.hammerspoon` を消します。
 
 ### main を守る設定
 

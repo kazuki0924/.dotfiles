@@ -6,7 +6,7 @@ cask "raycast"
 cask "warp"
 cask "visual-studio-code@insiders"
 cask "displaylink"         # DisplayLink Manager
-cask "hammerspoon"
+cask "hammerspoon/tap/hammerspoon2", trusted: true  # Hammerspoon 2。開発元の配布元から入れる
 cask "karabiner-elements"  # 左右の⌘単押しで英数/かな
 cask "bitwarden"
 cask "rancher"             # Docker、kubectl

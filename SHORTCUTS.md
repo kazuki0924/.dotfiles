@@ -146,7 +146,7 @@ Vim のようなキーで操作します。よく使うものだけを載せま�
 
 ## まだ実機で確かめていないもの
 
-meh + C / B / G / E / F での Chrome の操作、meh + Return での 3 画面への配置、Karabiner の meh で Raycast のショートカットが動くこと、🌐 での音声入力。確かめたら、ここから消します。
+Hammerspoon のキーすべて(Hammerspoon 2 に移したあと)、meh + C / B / G / E / F での Chrome の操作、meh + Return での 3 画面への配置、Karabiner の meh で Raycast のショートカットが動くこと、🌐 での音声入力。確かめたら、ここから消します。
 
 ## 割り当てを変えるとき
 
@@ -154,7 +154,7 @@ meh + C / B / G / E / F での Chrome の操作、meh + Return での 3 画面�
 
 | アプリ | 元 |
 | --- | --- |
-| Hammerspoon | [hammerspoon/init.lua](hammerspoon/init.lua) |
+| Hammerspoon | [hammerspoon/src/init.ts](hammerspoon/src/init.ts) |
 | Karabiner | [karabiner/karabiner.json](karabiner/karabiner.json) |
 | VS Code Insiders | [vscode/keybindings.json](vscode/keybindings.json) |
 | Raycast | [手順書の 3-9](README.md#3-9-raycast) |
