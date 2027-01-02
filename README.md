@@ -4,6 +4,8 @@
 
 対象は、macOS 27.3 以降の Apple シリコンの Mac です。
 
+設定したあとに使えるキーは、[ショートカットのチートシート](SHORTCUTS.md)にまとめています。
+
 ## 0. 引き継ぎ前の Mac でする作業
 
 今の Mac をリセットしたり手放したりする前に行います。computer use を使うので、まだなら先に 1 の手順 3 と 4 を済ませます。そのあと、今の Mac で Claude に次の文を送ります。
@@ -797,6 +799,8 @@ GitHub の[2 段階認証](https://github.com/settings/security)も、オンに�
 Mac 本体の設定を変えたときは、3-2 の表と [scripts/check-macos.sh](scripts/check-macos.sh) の値を直します。ほかの Mac では、変わった項目を画面から設定します。
 
 VS Code に拡張機能を入れても、このリポジトリには反映されません。全部の Mac に入れたいものだけ、[extensions.txt](vscode/extensions.txt) に足します。その Mac だけの zsh 設定は `~/.zshrc.local` に書きます。
+
+ショートカットを変えたときは、[チートシート](SHORTCUTS.md)も直します。
 
 Raycast の設定を変えたときは、3-9 の値も直します。ほかの Mac では、変わった項目を手で設定します。
 
