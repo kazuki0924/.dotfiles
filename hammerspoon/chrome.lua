@@ -24,7 +24,7 @@ function M.toggle()
     return
   end
   previous = front
-  hs.application.launchOrFocusByBundleID(CHROME)
+  if not hs.application.launchOrFocusByBundleID(CHROME) then hs.alert.show('Chrome を起動できませんでした', 4) end
 end
 
 -- url で始まるタブがあればそこへ移り、なければ新しいタブで開く。シークレットのウィンドウは見ない

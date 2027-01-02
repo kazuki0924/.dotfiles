@@ -736,6 +736,21 @@ macOS の更新で効かなくなったら、画面の Key repeat rate と Delay
 | [start_work.lua](hammerspoon/start_work.lua) | meh + Return | 開いているアプリを終了し、作業用のアプリを並べる(次の節) |
 | [chrome.lua](hammerspoon/chrome.lua) | meh + C / B / G / E | Chrome を手前に出す、見ているページを icebox に入れる、GitHub と Gmail のタブへ移る |
 
+失敗を画面で知らせ、1 つの失敗でほかのキーまで使えなくならないようにする部分は、[guard.lua](hammerspoon/guard.lua) にまとめてあります。キーを足すときは、init.lua の `guard.section` の中に `guard.bind` で足します。
+
+うまく動かなかったときの動作:
+
+| 起きたこと | 動作 |
+| --- | --- |
+| アクセシビリティの許可がない、またはウィンドウを読み取れない | 起動時に許可がなければ知らせる。meh + A / D と、3 枚に配置する meh + Return は、何も動かさず、何も終了せずに理由を知らせる |
+| 画面の種類を調べられない、または起動するアプリが入っていない | meh + Return は、何も終了せずに理由を知らせる |
+| 一部のウィンドウを動かせない、配置できない | ほかのウィンドウは動かし、できなかったアプリの名前を知らせる |
+| 途中で想定外のエラーが起きる | 中止して知らせる。次に押せば、また動く |
+| 設定の一部を読み込めない、キーを登録できない | 使えない機能の名前を知らせる。ほかのキーは使える |
+| Hammerspoon が起動していない | **知らせる方法がなく、キーを押しても何も起きない。** メニューバーにアイコンがなければ、Hammerspoon を開く |
+
+詳しいエラーは、メニューバーの Hammerspoon アイコンの Console に残ります。許可があるのにウィンドウを読み取れないと出たら、Mac を再起動します。読み取れない状態が再起動まで続いた[例](https://github.com/jfarcand/mirroir-mcp/issues/101)が、ほかのアプリで報告されています。
+
 chrome.lua のキーを初めて使うと、Hammerspoon が Chrome を操作してよいか macOS が聞くので、【本人】が許可する。あとから変えるときは、System Settings > Privacy & Security > Automation を開く。サイトを足すときは、init.lua に 1 行足す。
 
 **未確認**: chrome.lua は、Lua の部分だけを Linux で確かめた。Chrome を操作する部分は、Mac で試していない。
@@ -748,6 +763,8 @@ meh(Caps Lock)+ Return を押すと、Hammerspoon が次を続けて行います
    - 強制終了はしない。保存の確認が出たアプリは返事を待ち、60 秒たっても終わらなければ開いたまま残して進む。
    - Finder と、Raycast や DisplayLink Manager などメニューバーだけに出るアプリは終了しない。
 2. 外部モニターの枚数に合わせてアプリを起動する。Mac 本体の画面は、開いていても数えない。
+
+始める前に、起動と配置ができる状態かを確かめます。できないとわかれば、何も終了せずに理由を知らせます。
 
 | 外部モニター | 起動するアプリ |
 | --- | --- |
