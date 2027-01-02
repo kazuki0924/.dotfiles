@@ -1,16 +1,17 @@
 #!/bin/bash
 # 新しい Mac のセットアップ。何度実行しても問題ない。
-#   ./setup.sh             全部を順に実行する
-#   ./setup.sh link dock   指定した手順だけを実行する
+#   ./setup.sh               全部を順に実行する
+#   ./setup.sh link vscode   指定した手順だけを実行する
 # brew と apps は Mac のパスワードを求めるので、本人がターミナルで実行する。
-# 手順: macos brew apps link vscode dock
+# 手順: keyboard brew apps link vscode(それぞれの内容は README の「スクリプトがすること」)
+# Mac の設定と Dock は、README の 3-2 と 3-4 に沿って画面から行う。
 set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
 BREW=/opt/homebrew/bin/brew
 CODE="/Applications/Visual Studio Code - Insiders.app/Contents/Resources/app/bin/code"
 FAILED=()
 
-step_macos() { "$DIR/scripts/macos.sh"; }
+step_keyboard() { "$DIR/scripts/keyboard.sh"; }
 
 step_brew() {
   if [[ -x "$BREW" ]]; then echo "Homebrew は導入済みです"; return; fi
@@ -51,24 +52,9 @@ step_vscode() {
   return $rc
 }
 
-# Dock を下の4つだけにする。今の並びと、右側のフォルダ(ダウンロードなど)は外れる
-step_dock() {
-  local domain="${DOCK_DOMAIN:-com.apple.dock}" app path rc=0 tiles=()
-  for app in "Google Chrome" "Visual Studio Code - Insiders" "Warp" "Slack"; do
-    path="/Applications/$app.app"
-    [[ -d "$path" ]] || { echo "アプリがないので Dock に入れません: $app" >&2; rc=1; continue; }
-    tiles+=("<dict><key>tile-type</key><string>file-tile</string><key>tile-data</key><dict><key>file-label</key><string>$app</string><key>file-data</key><dict><key>_CFURLString</key><string>file://${path// /%20}/</string><key>_CFURLStringType</key><integer>15</integer></dict></dict></dict>")
-  done
-  [[ ${#tiles[@]} -gt 0 ]] || return 1
-  /usr/bin/defaults write "$domain" persistent-apps -array "${tiles[@]}"
-  /usr/bin/defaults write "$domain" persistent-others -array
-  if [[ "$domain" == com.apple.dock ]]; then killall Dock; fi
-  return $rc
-}
-
-[[ $# -gt 0 ]] || set -- macos brew apps link vscode dock
+[[ $# -gt 0 ]] || set -- keyboard brew apps link vscode
 for s in "$@"; do
-  case "$s" in macos|brew|apps|link|vscode|dock) ;; *) echo "知らない手順です: $s" >&2; exit 2 ;; esac
+  case "$s" in keyboard|brew|apps|link|vscode) ;; *) echo "知らない手順です: $s" >&2; exit 2 ;; esac
 done
 for s in "$@"; do
   echo "==> $s"
