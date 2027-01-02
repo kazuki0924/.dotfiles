@@ -36,8 +36,10 @@ check_settings() {
   want "$t > Use smart quotes and dashes(ダッシュ)" -g NSAutomaticDashSubstitutionEnabled 0
 
   want "Trackpad > Tracking speed" -g com.apple.trackpad.scaling 3
+  want "Trackpad > Click" com.apple.AppleMultitouchTrackpad FirstClickThreshold 2   # 2 は Firm
   want "Trackpad > Look up & data detectors" com.apple.AppleMultitouchTrackpad TrackpadThreeFingerTapGesture 2
   want "Trackpad > Tap to click" com.apple.AppleMultitouchTrackpad Clicking 1
+  want "Trackpad > More Gestures > Notification Center" com.apple.AppleMultitouchTrackpad TrackpadTwoFingerFromRightEdgeSwipeGesture 0
 
   want "Appearance > Appearance" -g AppleInterfaceStyle Dark
   want "Appearance > Sidebar icon size" -g NSTableViewDefaultSizeMode 2 2
@@ -46,6 +48,7 @@ check_settings() {
   want "Desktop & Dock > Automatically hide and show the Dock" com.apple.dock autohide 1
   want "Desktop & Dock > Stage Manager" com.apple.WindowManager GloballyEnabled 1
   want "Desktop & Dock > Ask to keep changes when closing documents" -g NSCloseAlwaysConfirmsChanges 1
+  want "Desktop & Dock > Group windows by application" com.apple.dock expose-group-apps 1
   want "Desktop & Dock > Hot Corners(右下)" com.apple.dock wvous-br-corner 1
 
   want "Menu Bar > Clock Options > Show the day of the week" com.apple.menuextra.clock ShowDayOfWeek 1 1
@@ -63,6 +66,8 @@ check_settings() {
   want "Finder > Advanced > Remove items from the Trash after 30 days" com.apple.finder FXRemoveOldTrashItems 1
   want "Finder > Advanced > When performing a search" com.apple.finder FXDefaultSearchScope SCcf
   want "Finder > View > as Columns" com.apple.finder FXPreferredViewStyle clmv
+  want "Finder > View > Show Path Bar" com.apple.finder ShowPathbar 1
+  want "Finder > View > Show Status Bar" com.apple.finder ShowStatusBar 1
   want "スクリーンショット > Options > Save to" com.apple.screencapture target clipboard
 
   check_hotkeys

@@ -155,11 +155,15 @@ Key repeat rate と Delay until repeat は、ここでは変えない。画面�
 | 場所 | 項目 | 設定 |
 | --- | --- | --- |
 | Trackpad > Point & Click | Tracking speed | 右端(Fast) |
+| 同上 | Click | 右端(Firm) |
 | 同上 | Look up & data detectors | Tap with Three Fingers |
 | 同上 | Tap to click | オン |
+| Trackpad > More Gestures | Notification Center(右端から 2 本指でスワイプ) | オフ |
 | Mouse(マウスをつないだときだけ出る) | Scrolling speed | 右端(Fast) |
 
 **未確認**: Mouse の画面は、マウスをつないでいなかったので見ていない。以前の設定値は `com.apple.scrollwheel.scaling` が 1.7。
+
+**未確認**: Click、Notification Center、Group windows by application と、下の Finder の Show Path Bar、Show Status Bar は、日本語の画面(macOS 27.3.1)で項目があることを確かめた。英語の画面での名前は確かめていない。
 
 #### Appearance、Desktop & Dock、Menu Bar
 
@@ -171,6 +175,7 @@ Key repeat rate と Delay until repeat は、ここでは変えない。画面�
 | Desktop & Dock | Automatically hide and show the Dock | オン |
 | 同上 | Stage Manager | オン |
 | 同上 | Ask to keep changes when closing documents | オン |
+| 同上(Mission Control の欄) | Group windows by application | オン |
 | Desktop & Dock の一番下の **Hot Corners…** | 右下 | –(なし) |
 | Menu Bar > Clock の **Clock Options…** | Show date、Show the day of the week | オン |
 | 同上 | Flash the time separators、Display the time with seconds | オン |
@@ -189,6 +194,7 @@ Dock に並べるアプリは、アプリを入れたあとに 3-4 で決める�
 | 同上 | Remove items from the Trash after 30 days | オン |
 | 同上 | When performing a search | Search the Current Folder |
 | 新しい Finder のウィンドウで、メニューの View | as Columns | 選ぶ |
+| 同上 | Show Path Bar、Show Status Bar | 選ぶ(メニューが Hide Path Bar、Hide Status Bar なら、もう表示されているので押さない) |
 | ⇧⌘5 > Options | Save to | Clipboard |
 
 #### 画面ではできない設定
