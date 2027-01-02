@@ -565,7 +565,7 @@ git config --file ~/.gitconfig.user user.email "メールアドレス"
 
 パスワードは Bitwarden で管理するので、Chrome の Password Manager のボタンは出さない。拡張機能の Claude のピン留め(3-5)はそのままにする。
 
-【本人】Vim のキーで操作する Surfingkeys を、[Runbook の 1](chrome/RUNBOOK.md#1-surfingkeys-を入れる) のとおりに入れる。
+【本人】Vim のキーで操作する Surfingkeys と、Bitwarden、uBlock Origin Lite を、[Runbook の 1](chrome/RUNBOOK.md#1-surfingkeys-を入れる) のとおりに入れる。
 
 #### Slack
 

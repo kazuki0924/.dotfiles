@@ -39,6 +39,25 @@ file:///Users/ユーザー名/.dotfiles/chrome/surfingkeys.js
 - `aa` を押すと「stg に追加しました」、もう一度押すと「登録済みです」と出る。
 - 名前を付けたグループの中のタブで `aa` を押すと、「stg/グループの名前 に追加しました」と出る。
 
+### 一緒に入れる拡張機能
+
+Surfingkeys と Claude in Chrome のほかに新しく入れるのは、次の 2 つだけにする。拡張機能は、持ち主が変わったあとの更新で[悪意のあるものに変わる](https://thehackernews.com/2026/03/chrome-extension-turns-malicious-after.html)ことがあるので、数を絞る。
+
+| 拡張機能 | 理由 |
+| --- | --- |
+| [Bitwarden](https://chromewebstore.google.com/detail/bitwarden-password-manage/nngceckbapebfimnlniiiahkandclblb) | パスワードは Bitwarden で管理し、Chrome には保存しないため |
+| [uBlock Origin Lite](https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh) | 広告と追跡を止める。名前の似たものが多いので、このリンクから入れる |
+
+【本人】上のリンクから **Add to Chrome** を押す。Bitwarden は、Touch ID で開けるようにする([公式の説明](https://bitwarden.com/en-gb/help/biometrics.md))。
+
+1. Bitwarden のデスクトップアプリの **Settings** > **Security** で、**Unlock with Touch ID** をオンにする。アプリは開いたまま、サインインしたままにする。
+2. Chrome の Bitwarden の **Settings** > **Account security** で、**Synchronize unlock with desktop** をオンにし、確認が出たら **Allow** を押す。
+3. つながらなければ、`chrome://extensions` の Bitwarden の **Details** で **Allow access to file URLs** をオンにする。
+
+uBlock Origin Lite は、入れたままの設定で使う。表示が崩れるサイトでは、アイコンを押して、そのサイトだけ弱める。
+
+確認: 【本人】Chrome で Bitwarden を開くと、Touch ID で開ける。
+
 ## 2. 仕分けを自動にする
 
 **まだ入れていません。** Claude がブックマークを動かすには、次の 2 つが必要です。Claude in Chrome にはブックマークを扱う権限がなく、クラウドで動く Claude からは Mac の Chrome に届かないためです。
@@ -131,7 +150,7 @@ Chrome のブックマークの stg フォルダを仕分けてください。
 
 ## 5. 元に戻す
 
-- Surfingkeys: `chrome://extensions` でオフにするか、**Remove** を押す。ブックマークはそのまま残る。
+- Surfingkeys、Bitwarden、uBlock Origin Lite: `chrome://extensions` でオフにするか、**Remove** を押す。ブックマークはそのまま残る。
 - 仕分け: **Scheduled** でタスクを **Paused** にする。やめるなら、タスク、拡張機能、2-2 で足した設定、Bun(`brew uninstall bun`)の順に消す。
 
 ## 確かめたこと、まだのこと
@@ -148,5 +167,6 @@ Chrome のブックマークの stg フォルダを仕分けてください。
 **未確認**:
 
 - Mac の Chrome と、Chrome Web Store で配られている版では、まだ試していない。画面の項目の名前は、Surfingkeys のソースコードと公式の説明による。
+- Bitwarden と uBlock Origin Lite の手順は、公式の説明などをもとに書いたもので、まだ試していない。
 - 「2. 仕分けを自動にする」は、どの手順もまだ試していない。配布元の説明と、2027 年 1 月 2 日時点のソースコードをもとに書いた。
 - ⌘ Z で、消したブックマークが戻ること。
