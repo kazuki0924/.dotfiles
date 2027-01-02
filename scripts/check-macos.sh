@@ -73,10 +73,12 @@ check_settings() {
 }
 
 # Keyboard > Keyboard Shortcuts。一度も変えていない項目は記録がなく、macOS の標準のままになっている
-hotkey() { # hotkey <on|off> <番号> <画面での名前>
+hotkey() { # hotkey <on|off|set> <番号> <画面での名前>   set は、標準でオフのものをオンにしたかを調べる
   local now
   now="$(plutil -extract "AppleSymbolicHotKeys.$2.enabled" raw -o - - <<<"$HOTKEYS" 2>/dev/null)" || now=""
   case "$1:$now" in
+    set:true|set:1) ;;
+    set:*) diff_ "$3  今=オフ  正=オン" ;;
     on:false|on:0) diff_ "Keyboard Shortcuts > $3  今=オフ  正=オン" ;;
     off:false|off:0|on:*) ;;
     off:*) diff_ "Keyboard Shortcuts > $3  今=オン  正=オフ" ;;
@@ -102,6 +104,7 @@ check_hotkeys() {
   hotkey off 162 "Accessibility > Show Accessibility controls"
   hotkey off 59 "Accessibility > Turn VoiceOver on or off"
   hotkey off 98 "App Shortcuts > All Applications > Show Help menu"
+  hotkey set 15 "Accessibility > Zoom > Use keyboard shortcuts to zoom"
 }
 
 # Caps Lock を hyper にするのは Karabiner なので、macOS 側では別の役割を割り当てない

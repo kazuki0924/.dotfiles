@@ -150,6 +150,16 @@ Key repeat rate と Delay until repeat は、ここでは変えない。画面�
 - Modifier Keys: **Select keyboard** でキーボードを 1 つずつ選び、Caps Lock (⇪) key が **⇪ Caps Lock** になっていることを確かめる。違えば戻す。Caps Lock を hyper にするのは Karabiner なので、ここでは割り当てない。
 - この画面の左の一覧は、ウィンドウを裏に置いたままの操作では切り替わらなかった。前面に出して操作する。Function Keys と Modifier Keys だけは、System Settings の検索欄で項目名を検索し、結果を押すと、裏に置いたままでも開けた(日本語の画面で確認)。
 
+#### Accessibility > Zoom
+
+| 場所 | 項目 | 設定 |
+| --- | --- | --- |
+| Accessibility > Zoom | Use keyboard shortcuts to zoom | オン |
+
+画面の拡大と縮小をキーで行う。既定のキーは ⌥⌘8(切り替え)、⌥⌘=(拡大)、⌥⌘-(縮小)。
+
+**未確認**: 項目名は [Apple の macOS 27 の案内](https://support.apple.com/guide/mac-help/mh40579/mac)による。MacBook Air の保存された値でオンになっていることを確かめたが、画面は開いていない。
+
 #### Trackpad と Mouse
 
 | 場所 | 項目 | 設定 |
