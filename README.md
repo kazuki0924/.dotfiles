@@ -379,6 +379,42 @@ Claude は、本人がサインインしているアカウントのまま操作�
 
 **未確認**: 選択肢の名前は公式の説明のもので、MacBook Air の画面ではまだ見比べていない。
 
+#### Claude の Code タブの設定
+
+アプリの設定ファイルは、ほかの Mac にコピーしない。この手順で、Mac ごとに設定する。computer use では Claude のアプリ自身を操作できないので、【Claude】は Code タブの設定を読み書きするツール(`ccd_settings`)を使う。
+
+1. 【Claude】`get_settings` で今の値を調べ、次の表と違うものだけを `set_setting` で直す。【本人】変更の確認が出たら、内容を見て承認する。値は、MacBook Pro の 2027 年 1 月 3 日時点のもの。
+
+   | 設定 | 値 |
+   | --- | --- |
+   | Auto-archive after PR merge or close | オフ |
+   | Archive inactive sessions | Never |
+   | Branch prefix | `claude` |
+   | Permission request notifications | Banners |
+   | Question notifications | Banners |
+   | Task complete notifications | Banners |
+   | Draw attention on notifications | オフ |
+   | Notification sound | System sound |
+   | Keep computer awake while Claude works | オン |
+   | Keep awake on battery power | オン |
+   | Prompt suggestions | オン |
+   | Output style | Default |
+
+2. 【本人】`set_setting` で変えられない次の設定が違っていたら、Claude の Settings > Claude Code(または Settings > Code)で直す。【Claude】どれが違うかを `get_settings` の結果から伝える。
+
+   | 設定 | 値 |
+   | --- | --- |
+   | Worktree location | プロジェクトの中(`<repo>/.claude/worktrees`) |
+   | Let Claude use the built-in browser | オン |
+   | When you ask for an unrelated task | Ask me |
+   | Allow bypass permissions mode | オフ |
+
+Auto-archive after PR merge or close と Branch prefix はアカウントの設定なので、サインインすると引き継がれる。Remote Control は、上の「Remote Control で使うフォルダ」のとおりにする。
+
+確認: 【Claude】`get_settings` をもう一度実行し、2 つの表と差がない。
+
+**未確認**: 値を読めることは MacBook Pro で確かめた。新しい Mac で `set_setting` を使って直すことは、まだ試していない。
+
 ### 3-6. 入力ソース
 
 【Claude】System Settings > Keyboard > Input Sources を開き、次の 2 つだけにする。
@@ -867,6 +903,8 @@ Mac 本体の設定を変えたときは、3-2 の表と [scripts/check-macos.sh
 VS Code に拡張機能を入れても、このリポジトリには反映されません。全部の Mac に入れたいものだけ、[extensions.txt](vscode/extensions.txt) に足します。Chrome の拡張機能も同じで、[chrome/extensions.txt](chrome/extensions.txt) に足します。その Mac だけの zsh 設定は `~/.zshrc.local` に書きます。
 
 ショートカットを変えたときは、[チートシート](SHORTCUTS.md)も直します。Surfingkeys のキーは、[Surfingkeys のチートシート](chrome/CHEATSHEET.md)を直します。
+
+Claude の Code タブの設定を変えたときは、3-5 の表も直します。
 
 Raycast の設定を変えたときは、3-9 の値も直します。ほかの Mac では、変わった項目を手で設定します。
 
