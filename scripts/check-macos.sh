@@ -1,8 +1,8 @@
 #!/bin/bash
 # README の 3-2(Mac の設定)と 3-4(Dock)のとおりになっているかを調べる。読み取りだけで、設定は変えない。
 #   scripts/check-macos.sh            全部を調べる
-#   scripts/check-macos.sh settings   Dock に並べるアプリ以外を調べる
-#   scripts/check-macos.sh dock       Dock に並べるアプリだけを調べる
+#   scripts/check-macos.sh settings   Dock の並び以外を調べる
+#   scripts/check-macos.sh dock       Dock の並びだけを調べる
 # macOS の更新で設定の保存場所が変わると、画面では正しくても「差」と出ることがある。そのときは画面の表示を正とする。
 set -uo pipefail
 PART="${1:-all}"
@@ -66,8 +66,6 @@ check_settings() {
   want "Finder > Advanced > Remove items from the Trash after 30 days" com.apple.finder FXRemoveOldTrashItems 1
   want "Finder > Advanced > When performing a search" com.apple.finder FXDefaultSearchScope SCcf
   want "Finder > View > as Columns" com.apple.finder FXPreferredViewStyle clmv
-  want "Finder > View > Show Path Bar" com.apple.finder ShowPathbar 1
-  want "Finder > View > Show Status Bar" com.apple.finder ShowStatusBar 1
   want "スクリーンショット > Options > Save to" com.apple.screencapture target clipboard
 
   check_hotkeys
@@ -117,13 +115,23 @@ check_capslock() {
   done
 }
 
+# 名前は Mac の言語で変わるので、アプリは識別子で比べる。左から Apps、System Settings、Slack、Claude、Google Chrome、Raycast
 check_dock() {
-  local want="Google Chrome, Visual Studio Code - Insiders, Warp, Slack" now others
+  local want="com.apple.apps.launcher, com.apple.systempreferences, com.tinyspeck.slackmacgap, com.anthropic.claudefordesktop, com.google.Chrome, com.raycast.macos"
+  local now others folders
   now="$(defaults read com.apple.dock persistent-apps 2>/dev/null |
-    sed -nE 's/^ *"file-label" = "?([^";]*)"?;$/\1/p' | paste -sd '|' - | sed 's/|/, /g')"
+    sed -nE 's/^ *"?bundle-identifier"? = "?([^";]*)"?;$/\1/p' | paste -sd '|' - | sed 's/|/, /g')"
   [[ "$now" == "$want" ]] || diff_ "Dock のアプリ  今=${now:-なし}  正=$want"
-  others="$(defaults read com.apple.dock persistent-others 2>/dev/null | grep -c '"file-label"')"
-  [[ "$others" == 0 ]] || diff_ "Dock の右側のフォルダ  今=${others} 個  正=なし"
+
+  others="$(defaults read com.apple.dock persistent-others 2>/dev/null)"
+  folders="$(sed -nE 's/^ *"?_CFURLString"? = "?([^";]*)"?;$/\1/p' <<<"$others" | paste -sd ' ' -)"
+  if [[ "$folders" != "file://$HOME/Downloads/" ]]; then
+    diff_ "Dock の右側のフォルダ  今=${folders:-なし}  正=Downloads だけ"
+  else
+    grep -qE '^ *displayas = 1;$' <<<"$others" || diff_ "Dock の Downloads > Display as  正=Folder"
+    grep -qE '^ *arrangement = 1;$' <<<"$others" || diff_ "Dock の Downloads > Sort by  正=Name"
+    grep -qE '^ *showas = 0;$' <<<"$others" || diff_ "Dock の Downloads > View content as  正=Automatic"
+  fi
 }
 
 [[ "$PART" == dock ]] || check_settings

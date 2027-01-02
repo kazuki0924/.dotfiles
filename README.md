@@ -148,7 +148,7 @@ Key repeat rate と Delay until repeat は、ここでは変えない。画面�
 - Move left / right a Space は、Mission Control の分類の中にある「Mission Control」の行を開くと出る。
 - Function Keys: **Use F1, F2, etc. keys as standard function keys** をオンにする。
 - Modifier Keys: **Select keyboard** でキーボードを 1 つずつ選び、Caps Lock (⇪) key が **⇪ Caps Lock** になっていることを確かめる。違えば戻す。Caps Lock を hyper にするのは Karabiner なので、ここでは割り当てない。
-- この画面の左の一覧は、ウィンドウを裏に置いたままの操作では切り替わらなかった。前面に出して操作する。
+- この画面の左の一覧は、ウィンドウを裏に置いたままの操作では切り替わらなかった。前面に出して操作する。Function Keys と Modifier Keys だけは、System Settings の検索欄で項目名を検索し、結果を押すと、裏に置いたままでも開けた(日本語の画面で確認)。
 
 #### Trackpad と Mouse
 
@@ -163,7 +163,7 @@ Key repeat rate と Delay until repeat は、ここでは変えない。画面�
 
 **未確認**: Mouse の画面は、マウスをつないでいなかったので見ていない。以前の設定値は `com.apple.scrollwheel.scaling` が 1.7。
 
-**未確認**: Click、Notification Center、Group windows by application と、下の Finder の Show Path Bar、Show Status Bar は、日本語の画面(macOS 27.3.1)で項目があることを確かめた。英語の画面での名前は確かめていない。
+**未確認**: Click、Notification Center、Group windows by application は、日本語の画面(macOS 27.3.1)で項目があることを確かめた。英語の画面での名前は確かめていない。
 
 #### Appearance、Desktop & Dock、Menu Bar
 
@@ -182,7 +182,7 @@ Key repeat rate と Delay until repeat は、ここでは変えない。画面�
 | Menu Bar > Battery の **Battery Options…** | Show Percentage | オン |
 | Menu Bar | Sound | オンにして Always Show |
 
-Dock に並べるアプリは、アプリを入れたあとに 3-4 で決める。
+Dock の並びは、アプリを入れたあとに 3-4 で決める。
 
 #### Finder とスクリーンショット
 
@@ -194,7 +194,6 @@ Dock に並べるアプリは、アプリを入れたあとに 3-4 で決める�
 | 同上 | Remove items from the Trash after 30 days | オン |
 | 同上 | When performing a search | Search the Current Folder |
 | 新しい Finder のウィンドウで、メニューの View | as Columns | 選ぶ |
-| 同上 | Show Path Bar、Show Status Bar | 選ぶ(メニューが Hide Path Bar、Hide Status Bar なら、もう表示されているので押さない) |
 | ⇧⌘5 > Options | Save to | Clipboard |
 
 #### 画面ではできない設定
@@ -233,11 +232,18 @@ Dock に並べるアプリは、アプリを入れたあとに 3-4 で決める�
 ~/.dotfiles/setup.sh link vscode
 ```
 
-2. 【Claude】computer use で、Dock に並べるアプリを左から **Google Chrome、Visual Studio Code - Insiders、Warp、Slack** の 4 つだけにする。Dock は隠れているので、ポインタを画面の下端に置くと出てくる。
-   - 外す: アイコンを右クリックし、Options > Remove from Dock を選ぶ。右側の Downloads などのフォルダも、右クリックして Remove from Dock を選ぶ。
-   - 加える: アプリを開き、Dock のアイコンを右クリックして Options > Keep in Dock を選ぶ。
+2. 【Claude】computer use で、Dock を次の並びにする。MacBook Air の 2027 年 1 月 2 日時点の並び(macOS 27.3.1)に合わせている。Dock は隠れているので、ポインタを画面の下端に置くと出てくる。
+
+   | 場所 | 左からの順番 |
+   | --- | --- |
+   | アプリ(区切り線の左) | **Apps、System Settings、Slack、Claude、Google Chrome、Raycast** の 6 つだけ |
+   | フォルダ(区切り線の右) | **Downloads** だけ |
+
+   - 外す: アイコンを右クリックし、Options > Remove from Dock を選ぶ。
+   - 加える: アプリを開き、Dock のアイコンを右クリックして Options > Keep in Dock を選ぶ。Dock にアイコンが出ないアプリは、Finder の Applications から Dock の区切り線の左へドラッグする。Apps は、アプリの一覧を開く macOS 標準のアプリ(`/System/Applications/Apps.app`)。
    - 並べ替える: アイコンをドラッグする。
-   - Finder とゴミ箱は外せない。開いているアプリと、最近使ったアプリは、4 つのほかにも表示される。
+   - Downloads: 右クリックし、Display as を **Folder**、Sort by を **Name**、View content as を **Automatic** にする。Dock になければ、Finder でホームフォルダの Downloads を Dock の区切り線の右へドラッグする。
+   - Finder とゴミ箱は外せない。開いているアプリと、最近使ったアプリは、この並びのほかにも表示される。
 3. 【Claude】Rancher Desktop を開き、Preferences > Container Engine を **dockerd (moby)** にする。dev container の起動に必要([公式の説明](https://code.visualstudio.com/remote/advancedcontainers/docker-options))。Mac のパスワードを求められたら、本人が入力する。
 
 VS Code に入れる拡張機能は、次の 2 つだけです([extensions.txt](vscode/extensions.txt))。
@@ -251,7 +257,7 @@ VS Code に入れる拡張機能は、次の 2 つだけです([extensions.txt](
 
 確認: `ls -l ~/.zshrc ~/.gitconfig ~/.hammerspoon ~/.config/karabiner` のリンク先が `~/.dotfiles` になっている。`~/.dotfiles/scripts/check-macos.sh dock` の差が 0 件。
 
-**未確認**: Dock を computer use で並べ替える操作は、まだ試していない。うまく動かなければ、本人に頼む。
+**未確認**: Dock を computer use で並べ替える操作と、英語の画面での Downloads の右クリックメニューの項目名は、まだ確かめていない。うまく動かなければ、本人に頼む。
 
 ### 3-5. ログインし直し、Claude in Chrome を入れる
 
@@ -529,7 +535,7 @@ macOS の更新で効かなくなったら、画面の Key repeat rate と Delay
 
 3-2 と 3-4 のとおりになっているかを調べ、違う項目を「差: 画面での場所 今=… 正=…」と表示します。読み取りだけで、設定は変えません。差がなければ 0 件と表示します。
 
-- `settings` を付けると Dock に並べるアプリ以外を、`dock` を付けるとそれだけを調べる。
+- `settings` を付けると Dock の並び以外を、`dock` を付けるとそれだけを調べる。
 - 画面ではなく、macOS が保存している値を読む。macOS の更新で保存場所が変わると、画面では正しくても差と出ることがあるので、そのときは画面を正とする。
 - マウスの速さは、つないでいないと決まらないので調べない。
 
