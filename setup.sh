@@ -32,10 +32,33 @@ link() {
   echo "リンク: $dst"
 }
 
+# own <ファイル> <読み込む設定ファイル>  ファイルを、リポジトリの設定を読み込むだけの普通のファイルにする。
+# アプリや git config --global が書き足す内容が、公開リポジトリに入らないようにするため、リンクにはしない。
+# すでに読み込んでいれば、書き足された内容ごとそのまま残す
+own() {
+  local dst="$1" src="$DIR/$2" kind="$2"
+  if [[ -f "$dst" && ! -L "$dst" ]] && loads "$dst" "$src" "$kind"; then return; fi
+  if [[ "$(readlink "$dst" 2>/dev/null)" == "$src" ]]; then rm "$dst"   # 以前の setup.sh が作ったリンク
+  elif [[ -e "$dst" || -L "$dst" ]]; then mv "$dst" "$dst.bak.$(date +%Y%m%d%H%M%S)"; fi
+  echo "# この Mac だけの設定を書くファイル。公開リポジトリには入らない。共通の設定は次で読み込む" > "$dst"
+  case "$kind" in
+    git/config) git config --file "$dst" include.path "$src" ;;
+    *) printf 'source %q\n' "$src" >> "$dst" ;;
+  esac
+  echo "作成: $dst"
+}
+
+loads() {
+  case "$3" in
+    git/config) git config --file "$1" --get-all include.path | grep -Fx -- "$2" >/dev/null ;;
+    *) grep -Fx -- "$(printf 'source %q' "$2")" "$1" >/dev/null ;;
+  esac
+}
+
 step_link() {
   local user="$HOME/Library/Application Support/Code - Insiders/User"
-  link zsh/zshrc "$HOME/.zshrc"
-  link git/config "$HOME/.gitconfig"
+  own "$HOME/.zshrc" zsh/zshrc
+  own "$HOME/.gitconfig" git/config
   link git/ignore "$HOME/.gitignore_global"
   link karabiner "$HOME/.config/karabiner"      # Karabiner はフォルダごとリンクする必要がある
   link hammerspoon "$HOME/.hammerspoon"

@@ -26,10 +26,17 @@ alias gaa="git add --all" gc="git checkout" gcb="git checkout -b" gcm="git commi
 alias gpsu='git push --set-upstream origin "$(git branch --show-current)"'
 alias gpfwl="git push --force-with-lease"
 
-gacp() { # 全部を add して commit、push する
+gacp() { # 全部を add し、差分を見て確認してから commit、push する
   [[ -n "$*" ]] || { echo "usage: gacp <message>" >&2; return 1; }
-  git add . && git commit -m "$*" && git push origin HEAD
+  git add . || return
+  if git diff --cached --quiet; then echo "commit する変更がありません。"; return 1; fi
+  git diff --cached --stat; git diff --cached
+  if ! read -q "?この内容を commit して push しますか? [y/N] "; then
+    echo; echo "やめました。add した状態は残っています(戻すには git reset)。"; return 1
+  fi
+  echo
+  git commit -m "$*" && git push origin HEAD
 }
 
-# このMacだけの設定(リポジトリには入れない)
+# このMacだけの設定(リポジトリには入れない)。~/.zshrc に直接書いてもよい
 if [[ -f ~/.zshrc.local ]]; then source ~/.zshrc.local; fi
