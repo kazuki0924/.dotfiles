@@ -15,6 +15,7 @@ cask "keymapp"             # ZSA キーボードの配置の表示と書き込�
 cask "steam"
 cask "discord"
 cask "nordvpn"
+cask "iina"                # 動画の再生
 # Claude は最初に手動で入れる。KensingtonWorks と Parallels Desktop も手動(README 参照)
 
 # フォント
