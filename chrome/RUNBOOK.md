@@ -18,14 +18,38 @@ Chrome を Vim のキーで操作し、ブックマークを迷わず追加し�
 | `icebox` | 一時置き場。仕分け前のものと、進行中の作業で使うもの | タブグループと同じ名前のフォルダ(自動で作られる) |
 | `freezer` | 長く残すもの。調べもの、よく使うツール、終わった作業 | 話題ごとのフォルダを 10 個まで。その中にフォルダは作らない |
 
-1 と 3 は「1. Surfingkeys を入れる」だけで使えます。2 は「2. 仕分けを自動にする」を終えるまで動きません。
+1 と 3 は「1. 拡張機能を入れる」だけで使えます。2 は「2. 仕分けを自動にする」を終えるまで動きません。
 
-## 1. Surfingkeys を入れる
+## 1. 拡張機能を入れる
+
+新しく入れる拡張機能は、次の 4 つだけにします([extensions.txt](extensions.txt))。Claude in Chrome は、[手順書の 3-5](../README.md#3-5-ログインし直しclaude-in-chrome-を入れる) で入れます。
+
+| 拡張機能 | 理由 |
+| --- | --- |
+| [Surfingkeys](https://chromewebstore.google.com/detail/gfbliohnnapiefjpjlpjnehglfpaknnc) | Vim のキーで操作する |
+| [Bitwarden](https://chromewebstore.google.com/detail/nngceckbapebfimnlniiiahkandclblb) | パスワードは Bitwarden で管理し、Chrome には保存しないため |
+| [uBlock Origin Lite](https://chromewebstore.google.com/detail/ddkjiahejlhfcafbddmgiahcphecmpfh) | 広告と追跡を止める |
+| [OneTab](https://chromewebstore.google.com/detail/chphlpgkkbolifaimnlloiipkdnihall) | 開いているタブを、一気に全部退避する |
+
+この一覧にないものは、使っていなければ外す。拡張機能は、持ち主が変わったあとの更新で[悪意のあるものに変わる](https://thehackernews.com/2026/03/chrome-extension-turns-malicious-after.html)ことがあるので、数を絞る。名前の似た偽物もあるので、名前で探さず、上のリンクか次のスクリプトで入れる。
+
+1. 【Claude】次を実行する。Chrome が起動するときに、4 つをストアから取得するように指定する([公式の説明](https://developer.chrome.com/docs/extensions/how-to/distribute/install-extensions))。
+
+```bash
+~/.dotfiles/setup.sh chrome
+```
+
+2. 【本人】Chrome を ⌘ Q で終了し、開き直す。拡張機能ごとに確認が出たら、求められた権限を見て、納得してから有効にする。出なければ `chrome://extensions` を開いてオンにする。
+   - 画面での確認は Chrome の決まりで、スクリプトでは省けない。
+   - 前に画面から削除した拡張機能は、スクリプトでは入らない。上の表のリンクから入れる。
+
+確認: 【本人】`chrome://extensions` で、4 つがオンになっている。
+
+### 1-1. Surfingkeys を設定する
 
 Claude は Chrome の設定画面を操作できないので、【本人】が行います。
 
-1. [Chrome Web Store の Surfingkeys](https://chromewebstore.google.com/detail/surfingkeys/gfbliohnnapiefjpjlpjnehglfpaknnc) を開き、**Add to Chrome** を押す。
-   - 開いたページの内容を読み、履歴とブックマークを変えられる強い権限を持つ。求められた権限を見て、納得してから許可する。
+1. Surfingkeys は、開いたページの内容を読み、履歴とブックマークを変えられる強い権限を持つ。それでよいことを確かめる。
 2. `chrome://extensions` を開き、右上の **Developer mode** をオンにする。
 3. Surfingkeys の **Details** を開き、次の 2 つをオンにする。
    - **Allow User Scripts**: 自分で書いた設定を動かすために必要
@@ -46,24 +70,22 @@ file:///Users/ユーザー名/.dotfiles/chrome/surfingkeys.js
 - `aa` を押すと「icebox に追加しました」、もう一度押すと「登録済みです」と出る。
 - 名前を付けたグループの中のタブで `aa` を押すと、「icebox/グループの名前 に追加しました」と出る。
 
-### 一緒に入れる拡張機能
+### 1-2. Bitwarden を Touch ID で開けるようにする
 
-Surfingkeys と Claude in Chrome のほかに新しく入れるのは、次の 2 つだけにする。拡張機能は、持ち主が変わったあとの更新で[悪意のあるものに変わる](https://thehackernews.com/2026/03/chrome-extension-turns-malicious-after.html)ことがあるので、数を絞る。
-
-| 拡張機能 | 理由 |
-| --- | --- |
-| [Bitwarden](https://chromewebstore.google.com/detail/bitwarden-password-manage/nngceckbapebfimnlniiiahkandclblb) | パスワードは Bitwarden で管理し、Chrome には保存しないため |
-| [uBlock Origin Lite](https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh) | 広告と追跡を止める。名前の似たものが多いので、このリンクから入れる |
-
-【本人】上のリンクから **Add to Chrome** を押す。Bitwarden は、Touch ID で開けるようにする([公式の説明](https://bitwarden.com/en-gb/help/biometrics.md))。
+【本人】[公式の説明](https://bitwarden.com/en-gb/help/biometrics.md)のとおりに設定する。
 
 1. Bitwarden のデスクトップアプリの **Settings** > **Security** で、**Unlock with Touch ID** をオンにする。アプリは開いたまま、サインインしたままにする。
 2. Chrome の Bitwarden の **Settings** > **Account security** で、**Synchronize unlock with desktop** をオンにし、確認が出たら **Allow** を押す。
 3. つながらなければ、`chrome://extensions` の Bitwarden の **Details** で **Allow access to file URLs** をオンにする。
 
-uBlock Origin Lite は、入れたままの設定で使う。表示が崩れるサイトでは、アイコンを押して、そのサイトだけ弱める。
-
 確認: 【本人】Chrome で Bitwarden を開くと、Touch ID で開ける。
+
+### 1-3. OneTab と uBlock Origin Lite の使い方
+
+- OneTab は、アイコンを押すと、開いているタブを一覧に退避して閉じる。icebox との使い分けは[チートシート](CHEATSHEET.md#タブを片付ける)にある。
+- OneTab のデータはブラウザの中にあり、**アンインストールすると消える**([公式の説明](https://www.one-tab.com/troubleshooting))。残したいページは icebox に入れる。
+- キーで退避したいときは、`chrome://extensions/shortcuts` の OneTab の欄で、好きなキーを決める。
+- uBlock Origin Lite は、入れたままの設定で使う。表示が崩れるサイトでは、アイコンを押して、そのサイトだけ弱める。
 
 ## 2. 仕分けを自動にする
 
@@ -139,6 +161,7 @@ Chrome のブックマークの icebox フォルダを仕分けてください�
 
 - [surfingkeys.js](surfingkeys.js) を変えたら、開いているページを 2 回読み込み直す。1 回目で新しい設定を読み、2 回目から動く。
 - 足したキーは、[チートシート](CHEATSHEET.md)にも書く。
+- 拡張機能を全部の Mac に足すときは、[extensions.txt](extensions.txt) に ID と名前を書き、`setup.sh chrome` を実行する。ID は、ストアの URL の最後の 32 文字。
 - 仕分けの指示を変えたら、Claude の **Scheduled** の画面と、この Runbook の両方を直す。
 - ブックマークやフォルダの名前は、このリポジトリに書かない。
 
@@ -147,7 +170,7 @@ Chrome のブックマークの icebox フォルダを仕分けてください�
 | 起きたこと | すること |
 | --- | --- |
 | どのキーも効かない | かな入力なら左の ⌘ を押す。入力欄にいるなら Esc を押す。`chrome://` の画面と Chrome Web Store では、もともと効かない |
-| 標準のキーは効くのに `aa`、`ax`、`at` だけ効かない | 1 の手順 3 の 2 つと、手順 5 の Advanced mode がオンかを見る。オンなら、ページを 2 回読み込み直す |
+| 標準のキーは効くのに `aa`、`ax`、`at` だけ効かない | 1-1 の手順 3 の 2 つと、手順 5 の Advanced mode がオンかを見る。オンなら、ページを 2 回読み込み直す |
 | 「icebox フォルダがありません」と出る | フォルダの名前を、小文字の `icebox` にする |
 | グループの名前を変えたら、別のフォルダができた | 名前で見分けているので、そうなる。古いフォルダの中身を移し、空のフォルダを消す |
 | 特定のサイトでキーがぶつかる | そのサイトで ⌥ S を押し、Surfingkeys をオフにする |
@@ -156,7 +179,8 @@ Chrome のブックマークの icebox フォルダを仕分けてください�
 
 ## 5. 元に戻す
 
-- Surfingkeys、Bitwarden、uBlock Origin Lite: `chrome://extensions` でオフにするか、**Remove** を押す。ブックマークはそのまま残る。
+- 拡張機能: `chrome://extensions` でオフにするか、**Remove** を押す。ブックマークはそのまま残るが、OneTab に退避した一覧は消える。
+- `setup.sh chrome` の指定: `~/Library/Application Support/Google/Chrome/External Extensions` から、その ID のファイルを消す。Chrome が次に起動したときに、拡張機能もアンインストールされる。
 - 仕分け: **Scheduled** でタスクを **Paused** にする。やめるなら、タスク、拡張機能、2-2 で足した設定、Bun(`brew uninstall bun`)の順に消す。
 
 ## 確かめたこと、まだのこと
@@ -173,6 +197,7 @@ Chrome のブックマークの icebox フォルダを仕分けてください�
 **未確認**:
 
 - Mac の Chrome と、Chrome Web Store で配られている版では、まだ試していない。画面の項目の名前は、Surfingkeys のソースコードと公式の説明による。
-- Bitwarden と uBlock Origin Lite の手順は、公式の説明などをもとに書いたもので、まだ試していない。
+- `setup.sh chrome` は、ファイルが正しく作られることを Linux で確かめた。Mac の Chrome が読み込んで、拡張機能が入るところは試していない。
+- Bitwarden、uBlock Origin Lite、OneTab の手順は、公式の説明などをもとに書いたもので、まだ試していない。
 - 「2. 仕分けを自動にする」は、どの手順もまだ試していない。配布元の説明と、2027 年 1 月 2 日時点のソースコードをもとに書いた。
 - ⌘ Z で、消したブックマークが戻ること。

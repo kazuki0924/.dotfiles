@@ -565,7 +565,7 @@ git config --file ~/.gitconfig.user user.email "メールアドレス"
 
 パスワードは Bitwarden で管理するので、Chrome の Password Manager のボタンは出さない。拡張機能の Claude のピン留め(3-5)はそのままにする。
 
-【本人】Vim のキーで操作する Surfingkeys と、Bitwarden、uBlock Origin Lite を、[Runbook の 1](chrome/RUNBOOK.md#1-surfingkeys-を入れる) のとおりに入れる。
+拡張機能(Surfingkeys、Bitwarden、uBlock Origin Lite、OneTab)を、[Runbook の 1](chrome/RUNBOOK.md#1-拡張機能を入れる) のとおりに入れる。
 
 #### Slack
 
@@ -661,6 +661,7 @@ Mac の画面でできる設定は、スクリプトでは変えません。ど�
 | `apps` | `brew bundle` で、[Brewfile](Brewfile) のアプリ、フォント、CLI を入れる。入っていて古いものは更新する | `/Applications` など。Brewfile にないアプリは消さない。パスワードを求めるアプリがある | `brew uninstall 名前` |
 | `link` | 下の表の設定ファイルを置く | 元からあるファイルは消さず、名前の後ろに `.bak.日時` を付けて残す | 置いたファイルやリンクを消し、`.bak` のファイルの名前を戻す |
 | `vscode` | [extensions.txt](vscode/extensions.txt) の拡張機能を VS Code Insiders に入れる | すでに入っているほかの拡張機能は消さない | VS Code の画面でアンインストールする |
+| `chrome` | [extensions.txt](chrome/extensions.txt) の拡張機能を、Chrome が起動時に取得するように指定する。有効にするのは本人が画面で行う | `~/Library/Application Support/Google/Chrome/External Extensions` にファイルができる。一覧にない指定は消さずに表示する | 置いたファイルを消す。Chrome が拡張機能もアンインストールする |
 
 `link` が置くもの:
 
@@ -800,7 +801,7 @@ GitHub の[2 段階認証](https://github.com/settings/security)も、オンに�
 
 Mac 本体の設定を変えたときは、3-2 の表と [scripts/check-macos.sh](scripts/check-macos.sh) の値を直します。ほかの Mac では、変わった項目を画面から設定します。
 
-VS Code に拡張機能を入れても、このリポジトリには反映されません。全部の Mac に入れたいものだけ、[extensions.txt](vscode/extensions.txt) に足します。その Mac だけの zsh 設定は `~/.zshrc.local` に書きます。
+VS Code に拡張機能を入れても、このリポジトリには反映されません。全部の Mac に入れたいものだけ、[extensions.txt](vscode/extensions.txt) に足します。Chrome の拡張機能も同じで、[chrome/extensions.txt](chrome/extensions.txt) に足します。その Mac だけの zsh 設定は `~/.zshrc.local` に書きます。
 
 ショートカットを変えたときは、[チートシート](SHORTCUTS.md)も直します。Surfingkeys のキーは、[Surfingkeys のチートシート](chrome/CHEATSHEET.md)を直します。
 

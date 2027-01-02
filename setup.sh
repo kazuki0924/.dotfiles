@@ -3,7 +3,7 @@
 #   ./setup.sh               全部を順に実行する
 #   ./setup.sh link vscode   指定した手順だけを実行する
 # brew と apps は Mac のパスワードを求めるので、本人がターミナルで実行する。
-# 手順: keyboard brew apps link vscode(それぞれの内容は README の「スクリプトがすること」)
+# 手順: keyboard brew apps link vscode chrome(それぞれの内容は README の「スクリプトがすること」)
 # Mac の設定と Dock は、README の 3-2 と 3-4 に沿って画面から行う。
 set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -75,9 +75,32 @@ step_vscode() {
   return $rc
 }
 
-[[ $# -gt 0 ]] || set -- keyboard brew apps link vscode
+# Chrome が起動時に読むフォルダに、拡張機能の ID を書いたファイルを置く。Chrome がストアから取得し、
+# 本人が画面で有効にするまでは動かない。ファイルを消すと、Chrome はその拡張機能もアンインストールする。
+# そのため、一覧にないファイルは消さずに、名前だけを表示する
+step_chrome() {
+  local dir="$HOME/Library/Application Support/Google/Chrome/External Extensions"
+  local json='{"external_update_url":"https://clients2.google.com/service/update2/crx"}'
+  local list="$DIR/chrome/extensions.txt" id name file
+  mkdir -p "$dir"
+  while read -r id name; do
+    [[ -n "$id" ]] || continue
+    if [[ ! "$id" =~ ^[a-p]{32}$ ]]; then echo "ID の形が違います: $id $name" >&2; return 1; fi
+    if [[ -L "$dir/$id.json" && ! -e "$dir/$id.json" ]]; then rm "$dir/$id.json"; fi   # リンク先のないリンク
+    if [[ -e "$dir/$id.json" ]]; then echo "指定済み: $name"; continue; fi
+    printf '%s\n' "$json" > "$dir/$id.json"
+    echo "追加: $name"
+  done < "$list"
+  for file in "$dir"/*.json; do
+    id="$(basename "$file" .json)"
+    grep -q "^$id " "$list" || echo "一覧にない指定(そのまま残します): https://chromewebstore.google.com/detail/$id"
+  done
+  echo "Chrome を終了して開き直し、確認の画面で拡張機能を有効にしてください。"
+}
+
+[[ $# -gt 0 ]] || set -- keyboard brew apps link vscode chrome
 for s in "$@"; do
-  case "$s" in keyboard|brew|apps|link|vscode) ;; *) echo "知らない手順です: $s" >&2; exit 2 ;; esac
+  case "$s" in keyboard|brew|apps|link|vscode|chrome) ;; *) echo "知らない手順です: $s" >&2; exit 2 ;; esac
 done
 for s in "$@"; do
   echo "==> $s"
