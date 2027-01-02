@@ -118,7 +118,7 @@ check_hotkeys() {
   hotkey set 15 "Accessibility > Zoom > Use keyboard shortcuts to zoom"
 }
 
-# Caps Lock を hyper にするのは Karabiner なので、macOS 側では別の役割を割り当てない
+# Caps Lock を meh にするのは Karabiner なので、macOS 側では別の役割を割り当てない
 check_capslock() {
   local caps=30064771129 key json   # 0x700000039
   for key in $(defaults -currentHost read -g 2>/dev/null | grep -o 'com\.apple\.keyboard\.modifiermapping\.[0-9-]*'); do

@@ -2,48 +2,55 @@
 
 [手順書](README.md)のとおりに設定した Mac で使えるキーの一覧です。2027 年 1 月 2 日時点の設定ファイルと手順書から作りました。
 
-**hyper は Caps Lock です。** 押している間、⌃⌥⌘ を押したのと同じになります。⇧ を足すときは**左の** Shift を使います(右の Shift は Caps Lock として働くため)。
+2 種類の修飾キーを、分けて使います。
+
+| 名前 | 押すもの | 中身 |
+| --- | --- | --- |
+| **meh** | Caps Lock | ⌃⌥⌘ |
+| **hyper** | 左の ⇧ + Caps Lock | ⌃⌥⇧⌘ |
+
+普段は meh に割り当てます。同じ文字に 2 つ目の操作を割り当てるときなど、meh と分けたいものに hyper を使います。右の Shift は Caps Lock として働くので、hyper には使えません。
 
 ## よく使うもの
 
 | したいこと | キー |
 | --- | --- |
 | Raycast を開く | ⌥ Space |
-| 作業を始める(全アプリを終了し、Slack、Claude、Chrome を 3 画面に並べる) | hyper + Return |
-| ウィンドウを左、下、上、右の半分にする | hyper + H / J / K / L |
-| ウィンドウを次、前の画面へ移す | hyper + N / P |
-| 画面の中身を左、右の画面とまるごと入れ替える | hyper + A / D |
-| Warp を出す、しまう | hyper + T |
+| 作業を始める(全アプリを終了し、Slack、Claude、Chrome を 3 画面に並べる) | meh + Return |
+| ウィンドウを左、下、上、右の半分にする | meh + H / J / K / L |
+| ウィンドウを次、前の画面へ移す | meh + N / P |
+| 画面の中身を左、右の画面とまるごと入れ替える | meh + A / D |
+| Warp を出す、しまう | meh + T |
 | 音声で入力する | 🌐(fn) |
 | コピーの履歴を出す | ⇧⌘ V |
 | 英字、かなに切り替える | 左の ⌘、右の ⌘ を単独で押す |
 
-## hyper(Caps Lock)と組み合わせるキー
+## meh、hyper と組み合わせるキー
 
 | キー | すること | アプリ |
 | --- | --- | --- |
-| hyper + A | 左の画面と中身を入れ替える | Hammerspoon |
-| hyper + D | 右の画面と中身を入れ替える | Hammerspoon |
-| hyper + Return | 全アプリを終了し、作業用のアプリを並べる | Hammerspoon |
-| hyper + H | 左半分。続けて押すと幅が ½、⅔、⅓ と変わる | Raycast |
-| hyper + J | 下半分 | Raycast |
-| hyper + K | 上半分 | Raycast |
-| hyper + L | 右半分 | Raycast |
-| hyper + M | ほぼ画面いっぱい(Almost Maximize) | Raycast |
-| hyper + R | ほどよい大きさ(Reasonable Size) | Raycast |
-| hyper + N | ウィンドウを次の画面へ | Raycast |
-| hyper + P | ウィンドウを前の画面へ | Raycast |
-| ⇧ + hyper + N | ウィンドウを次のデスクトップへ | Raycast |
-| ⇧ + hyper + P | ウィンドウを前のデスクトップへ | Raycast |
-| hyper + Z | 左に Chrome、右に Claude を並べる(配置「Main」)。**ほかのウィンドウは閉じる** | Raycast |
-| hyper + Q | **全アプリを終了する** | Raycast |
-| hyper + T | 専用ウィンドウを画面の上端に出す | Warp |
-| hyper + C | Chrome を手前に出す。もう一度押すと、直前のアプリに戻る | Hammerspoon |
-| hyper + B | Chrome で見ているページを icebox に入れる。かな入力のときや PDF でも使える | Hammerspoon |
-| hyper + G / E | GitHub、Gmail のタブへ移る。なければ開く | Hammerspoon |
-| hyper + F | 全部のウィンドウから Chrome のタブを探す | Raycast |
+| meh + A | 左の画面と中身を入れ替える | Hammerspoon |
+| meh + D | 右の画面と中身を入れ替える | Hammerspoon |
+| meh + Return | 全アプリを終了し、作業用のアプリを並べる | Hammerspoon |
+| meh + H | 左半分。続けて押すと幅が ½、⅔、⅓ と変わる | Raycast |
+| meh + J | 下半分 | Raycast |
+| meh + K | 上半分 | Raycast |
+| meh + L | 右半分 | Raycast |
+| meh + M | ほぼ画面いっぱい(Almost Maximize) | Raycast |
+| meh + R | ほどよい大きさ(Reasonable Size) | Raycast |
+| meh + N | ウィンドウを次の画面へ | Raycast |
+| meh + P | ウィンドウを前の画面へ | Raycast |
+| hyper + N | ウィンドウを次のデスクトップへ | Raycast |
+| hyper + P | ウィンドウを前のデスクトップへ | Raycast |
+| meh + Z | 左に Chrome、右に Claude を並べる(配置「Main」)。**ほかのウィンドウは閉じる** | Raycast |
+| meh + Q | **全アプリを終了する** | Raycast |
+| meh + T | 専用ウィンドウを画面の上端に出す | Warp |
+| meh + C | Chrome を手前に出す。もう一度押すと、直前のアプリに戻る | Hammerspoon |
+| meh + B | Chrome で見ているページを icebox に入れる。かな入力のときや PDF でも使える | Hammerspoon |
+| meh + G / E | GitHub、Gmail のタブへ移る。なければ開く | Hammerspoon |
+| meh + F | 全部のウィンドウから Chrome のタブを探す | Raycast |
 
-空いている文字: I、O、S、U、V、W、X、Y。数字もすべて空いています。
+meh で空いている文字: I、O、S、U、V、W、X、Y。hyper は N と P のほかはすべて空いています。数字はどちらも空いています。
 
 ## 文字の入力
 
@@ -139,7 +146,7 @@ Vim のようなキーで操作します。よく使うものだけを載せま�
 
 ## まだ実機で確かめていないもの
 
-hyper + C / B / G / E / F での Chrome の操作、hyper + Return での 3 画面への配置、Karabiner の hyper で Raycast のショートカットが動くこと、🌐 での音声入力。確かめたら、ここから消します。
+meh + C / B / G / E / F での Chrome の操作、meh + Return での 3 画面への配置、Karabiner の meh で Raycast のショートカットが動くこと、🌐 での音声入力。確かめたら、ここから消します。
 
 ## 割り当てを変えるとき
 

@@ -8,20 +8,20 @@ hs.hotkey.bind('cmd', 'h', nil, function()
   hs.eventtap.keyStroke({}, 'f20')
 end)
 
--- hyper + A / D で、今いる画面の中身を左 / 右の画面と入れ替える
--- hyper は Caps Lock。Karabiner が ⌃⌥⌘ に変える。⇧ を含めないのは、Raycast で ⇧ + hyper を別のショートカットに使うため
-local hyper = { 'ctrl', 'alt', 'cmd' }
+-- meh + A / D で、今いる画面の中身を左 / 右の画面と入れ替える
+-- meh は Caps Lock。Karabiner が ⌃⌥⌘ に変える。左の ⇧ と一緒に押すと hyper(⌃⌥⇧⌘)になり、別のショートカットに使える
+local meh = { 'ctrl', 'alt', 'cmd' }
 local swapScreens = require('swap_screens')
-hs.hotkey.bind(hyper, 'a', function() swapScreens.swap('toWest') end)
-hs.hotkey.bind(hyper, 'd', function() swapScreens.swap('toEast') end)
+hs.hotkey.bind(meh, 'a', function() swapScreens.swap('toWest') end)
+hs.hotkey.bind(meh, 'd', function() swapScreens.swap('toEast') end)
 
--- hyper + Return で、アプリをすべて終了してから Slack、Claude、Chrome を起動して配置する
+-- meh + Return で、アプリをすべて終了してから Slack、Claude、Chrome を起動して配置する
 local startWork = require('start_work')
-hs.hotkey.bind(hyper, 'return', startWork.run)
+hs.hotkey.bind(meh, 'return', startWork.run)
 
 -- どのアプリからでも Chrome を操作する
 local chrome = require('chrome')
-hs.hotkey.bind(hyper, 'c', chrome.toggle)
-hs.hotkey.bind(hyper, 'b', chrome.stash)
-hs.hotkey.bind(hyper, 'g', function() chrome.site('https://github.com/') end)
-hs.hotkey.bind(hyper, 'e', function() chrome.site('https://mail.google.com/') end)
+hs.hotkey.bind(meh, 'c', chrome.toggle)
+hs.hotkey.bind(meh, 'b', chrome.stash)
+hs.hotkey.bind(meh, 'g', function() chrome.site('https://github.com/') end)
+hs.hotkey.bind(meh, 'e', function() chrome.site('https://mail.google.com/') end)

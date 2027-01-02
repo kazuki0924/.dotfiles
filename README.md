@@ -191,7 +191,7 @@ Key repeat rate と Delay until repeat は、ここでは変えない。画面�
 - 入力ソースの切り替えは ⌃ Space で行う。🌐 キーでは切り替えない。この手順書で決めたほかのショートカットに ⌃ Space はないが、VS Code で補完の候補を出す標準のキーも ⌃ Space で、macOS の側が優先される。候補は入力中に自動で出るほか、⌥ Esc でも出せる。
 - Move left / right a Space は、Mission Control の分類の中にある「Mission Control」の行を開くと出る。
 - Function Keys: **Use F1, F2, etc. keys as standard function keys** をオンにする。
-- Modifier Keys: **Select keyboard** でキーボードを 1 つずつ選び、Caps Lock (⇪) key が **⇪ Caps Lock** になっていることを確かめる。違えば戻す。Caps Lock を hyper にするのは Karabiner なので、ここでは割り当てない。
+- Modifier Keys: **Select keyboard** でキーボードを 1 つずつ選び、Caps Lock (⇪) key が **⇪ Caps Lock** になっていることを確かめる。違えば戻す。Caps Lock を meh にするのは Karabiner なので、ここでは割り当てない。
 - この画面の左の一覧は、ウィンドウを裏に置いたままの操作では切り替わらなかった。前面に出して操作する。Function Keys と Modifier Keys だけは、System Settings の検索欄で項目名を検索し、結果を押すと、裏に置いたままでも開けた(日本語の画面で確認)。
 
 #### Accessibility > Zoom
@@ -372,8 +372,8 @@ macOS 27.3 以降は、「アクセシビリティ」の許可が System & App P
 
 | アプリ | 本人が許可するもの | 【Claude】設定と確認 |
 | --- | --- | --- |
-| Karabiner-Elements | 入力監視、バックグラウンド実行、ドライバの機能拡張 | 左の ⌘ 単押しで英数、右の ⌘ 単押しでかな、Caps Lock が hyper(⌃⌥⌘)、右の Shift が Caps Lock になる |
-| Hammerspoon | アクセシビリティ | Launch Hammerspoon at login をオンにする。ウィンドウを切り替えると英字入力に戻る。複数の画面があれば、hyper + A / D で左 / 右の画面と中身が入れ替わる |
+| Karabiner-Elements | 入力監視、バックグラウンド実行、ドライバの機能拡張 | 左の ⌘ 単押しで英数、右の ⌘ 単押しでかな、Caps Lock が meh(⌃⌥⌘)、左の ⇧ + Caps Lock が hyper(⌃⌥⇧⌘)、右の Shift が Caps Lock になる |
+| Hammerspoon | アクセシビリティ | Launch Hammerspoon at login をオンにする。ウィンドウを切り替えると英字入力に戻る。複数の画面があれば、meh + A / D で左 / 右の画面と中身が入れ替わる |
 | DisplayLink Manager | 画面収録 | ログイン時の起動をオンにする。外部モニターが映る |
 | Display Pilot 2 | 求められたもの | モニターが認識される |
 | Keymapp | 求められたもの | ZSA のキーボードをつなぐと、今のキー配置が表示される。配置はキーボード本体に保存されているので、書き込み直しは不要 |
@@ -493,25 +493,25 @@ Settings > Window Management > **Create Layout** で作る。
 
 #### ショートカットとエイリアス
 
-Settings > Shortcuts でコマンドを検索し、**Add Hotkey** を押してキーを入力する。エイリアスは **Alias** の欄に入力する([公式の説明](https://manual.raycast.com/command-aliases-and-hotkeys))。hyper は ⌃⌥⌘ のこと。Claude が入力するときは、Caps Lock ではなく ⌃⌥⌘ を押す。
+Settings > Shortcuts でコマンドを検索し、**Add Hotkey** を押してキーを入力する。エイリアスは **Alias** の欄に入力する([公式の説明](https://manual.raycast.com/command-aliases-and-hotkeys))。meh は ⌃⌥⌘、hyper は ⌃⌥⇧⌘ のこと。Claude が入力するときは、Caps Lock ではなく ⌃⌥⌘ を押す。
 
 | コマンド | ショートカット | エイリアス |
 | --- | --- | --- |
 | Clipboard History | ⇧⌘ V | |
 | Search Emoji & Symbols | ⌃⌘ Space | |
-| Left Half | hyper + H | |
-| Bottom Half | hyper + J | |
-| Top Half | hyper + K | |
-| Right Half | hyper + L | |
-| Almost Maximize | hyper + M | |
-| Reasonable Size | hyper + R | |
-| Main(上で作った配置) | hyper + Z | |
-| Move to Next Display | hyper + N | |
-| Move to Previous Display | hyper + P | |
-| Move to Next Space | ⇧ + hyper + N | |
-| Move to Previous Space | ⇧ + hyper + P | |
-| Quit All Apps | hyper + Q | q |
-| Search Tabs(Google Chrome の拡張機能) | hyper + F | |
+| Left Half | meh + H | |
+| Bottom Half | meh + J | |
+| Top Half | meh + K | |
+| Right Half | meh + L | |
+| Almost Maximize | meh + M | |
+| Reasonable Size | meh + R | |
+| Main(上で作った配置) | meh + Z | |
+| Move to Next Display | meh + N | |
+| Move to Previous Display | meh + P | |
+| Move to Next Space | hyper + N | |
+| Move to Previous Space | hyper + P | |
+| Quit All Apps | meh + Q | q |
+| Search Tabs(Google Chrome の拡張機能) | meh + F | |
 | Claude(アプリ) | | c |
 | Raycast Notes | | n |
 
@@ -520,7 +520,7 @@ Settings > Shortcuts でコマンドを検索し、**Add Hotkey** を押して�
 確認: 【Claude】次のとおりになっている。違うものがあれば本人に伝える。
 
 - Settings > Shortcuts の絞り込みで **Hotkey Set** と **Alias Set** を選ぶと、上の表のものと、音声入力の fn だけが並ぶ。**Disabled** には何もない
-- hyper + A / B / C / D / E / G と hyper + Return に、Raycast のショートカットが割り当たっていない。Hammerspoon で使うので、あれば Raycast 側を外す
+- meh + A / B / C / D / E / G と meh + Return に、Raycast のショートカットが割り当たっていない。Hammerspoon で使うので、あれば Raycast 側を外す
 
 確認: 【本人】Caps Lock + H でウィンドウが左半分に、Caps Lock + 左の Shift + N で次のデスクトップに移る。Quit All Apps と Main は、開いているものを閉じるので試さなくてよい。
 
@@ -528,14 +528,14 @@ Settings > Shortcuts でコマンドを検索し、**Add Hotkey** を押して�
 
 - 設定画面を見る、分類を切り替える、絞り込むことは、Raycast を裏に置いたままできる。絞り込みの一覧は、矢印キーと Return で選ぶ。裏に置いたままのクリックでは選べなかった。
 - 配置を編集する画面は、裏に置いたままではボタンが効かない。前面に出して操作する。
-- **未確認**: 新しい Mac でこの手順のとおりに設定すること、ショートカットの入力欄に Claude がキーを入れられること、Karabiner の hyper で Raycast のショートカットが動くことは、まだ試していない。Claude が入力できなければ、本人に頼む。
+- **未確認**: 新しい Mac でこの手順のとおりに設定すること、ショートカットの入力欄に Claude がキーを入れられること、Karabiner の meh で Raycast のショートカットが動くことは、まだ試していない。Claude が入力できなければ、本人に頼む。
 - **未確認**: Almost Maximize などコマンドごとの細かい設定、General > Region、お気に入り(Favorites)は、Air で見ていない。
 
 ### 3-10. Warp
 
 1. 【本人】サインインする。
 2. 【Claude】Settings で Vim モードをオン、不透明度を 80、文字サイズを 13、テーマを OS に合わせる設定にする。
-3. 【本人】専用ウィンドウのホットキーに hyper + T(⌃⌥⌘ T)を入力する。位置は画面の上端にする(Claude は Warp に文字を入力できない)。
+3. 【本人】専用ウィンドウのホットキーに meh + T(⌃⌥⌘ T)を入力する。位置は画面の上端にする(Claude は Warp に文字を入力できない)。
 
 ### 3-11. サインインと、Chrome、Slack の画面
 
@@ -673,7 +673,7 @@ Mac の画面でできる設定は、スクリプトでは変えません。ど�
 | `~/.zshrc` | 読み込むだけの普通のファイル | [zsh](zsh/zshrc) の履歴、補完、エイリアス。Homebrew と Rancher Desktop のコマンドを使えるようにする |
 | `~/.gitconfig` | 読み込むだけの普通のファイル | [git の設定](git/config)。名前とメールアドレスは入れず、`~/.gitconfig.user` から読む |
 | `~/.gitignore_global` | リンク | [すべてのリポジトリで無視するファイル](git/ignore) |
-| `~/.config/karabiner` | リンク | [Karabiner](karabiner/karabiner.json)。Caps Lock を hyper(⌃⌥⌘)に、右 Shift を Caps Lock に、左右の ⌘ の単押しを英数とかなにする。Esc と ⌃[ では英数にも切り替える |
+| `~/.config/karabiner` | リンク | [Karabiner](karabiner/karabiner.json)。Caps Lock を meh(⌃⌥⌘)に(左の ⇧ と一緒なら hyper(⌃⌥⇧⌘))、右 Shift を Caps Lock に、左右の ⌘ の単押しを英数とかなにする。Esc と ⌃[ では英数にも切り替える |
 | `~/.hammerspoon` | リンク | 下の Hammerspoon のスクリプト |
 | VS Code Insiders の `settings.json`、`keybindings.json`、`snippets` | リンク | [エディタの設定](vscode/settings.json)、Vim と補完がぶつからないための[キー割り当て](vscode/keybindings.json)、シェルスクリプトの定型文 |
 
@@ -732,17 +732,17 @@ macOS の更新で効かなくなったら、画面の Key repeat rate と Delay
 | --- | --- | --- |
 | [init.lua](hammerspoon/init.lua) | ウィンドウを切り替えたとき | 入力ソースを英字(Unicode Hex Input)に戻す |
 | 同上 | ⌘H を押したとき | 代わりに F20 を送り、アプリが隠れないようにする |
-| [swap_screens.lua](hammerspoon/swap_screens.lua) | hyper + A / D | 今いる画面のウィンドウを、左 / 右の画面のものとまるごと入れ替える。フルスクリーンのウィンドウがあれば、何もせずに知らせる |
-| [start_work.lua](hammerspoon/start_work.lua) | hyper + Return | 開いているアプリを終了し、作業用のアプリを並べる(次の節) |
-| [chrome.lua](hammerspoon/chrome.lua) | hyper + C / B / G / E | Chrome を手前に出す、見ているページを icebox に入れる、GitHub と Gmail のタブへ移る |
+| [swap_screens.lua](hammerspoon/swap_screens.lua) | meh + A / D | 今いる画面のウィンドウを、左 / 右の画面のものとまるごと入れ替える。フルスクリーンのウィンドウがあれば、何もせずに知らせる |
+| [start_work.lua](hammerspoon/start_work.lua) | meh + Return | 開いているアプリを終了し、作業用のアプリを並べる(次の節) |
+| [chrome.lua](hammerspoon/chrome.lua) | meh + C / B / G / E | Chrome を手前に出す、見ているページを icebox に入れる、GitHub と Gmail のタブへ移る |
 
 chrome.lua のキーを初めて使うと、Hammerspoon が Chrome を操作してよいか macOS が聞くので、【本人】が許可する。あとから変えるときは、System Settings > Privacy & Security > Automation を開く。サイトを足すときは、init.lua に 1 行足す。
 
 **未確認**: chrome.lua は、Lua の部分だけを Linux で確かめた。Chrome を操作する部分は、Mac で試していない。
 
-## 作業を始めるとき(hyper + Return)
+## 作業を始めるとき(meh + Return)
 
-hyper(Caps Lock)+ Return を押すと、Hammerspoon が次を続けて行います。処理は [start_work.lua](hammerspoon/start_work.lua) にあります。
+meh(Caps Lock)+ Return を押すと、Hammerspoon が次を続けて行います。処理は [start_work.lua](hammerspoon/start_work.lua) にあります。
 
 1. 開いているアプリをすべて終了する。Claude やターミナルも終了するので、実行中の作業は止まる。
    - 強制終了はしない。保存の確認が出たアプリは返事を待ち、60 秒たっても終わらなければ開いたまま残して進む。
@@ -756,7 +756,7 @@ hyper(Caps Lock)+ Return を押すと、Hammerspoon が次を続けて行いま�
 
 左右の順は、System Settings > Displays の並びで決まります。
 
-確認: 【本人】開いている書類を保存してから hyper + Return を押す。Claude も終了するので、Claude は代わりに試さない。
+確認: 【本人】開いている書類を保存してから meh + Return を押す。Claude も終了するので、Claude は代わりに試さない。
 
 **未確認**: 実際のアプリの終了と、3 枚の外部モニターへの配置は、まだ試していない。
 

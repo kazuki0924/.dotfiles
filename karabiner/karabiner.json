@@ -16,7 +16,7 @@
                 },
                 "rules": [
                     {
-                        "description": "Caps Lock を hyper(⌃⌥⌘)にする。右 Shift は Caps Lock にする",
+                        "description": "Caps Lock を meh(⌃⌥⌘)にする。左 Shift と一緒なら hyper(⌃⌥⇧⌘)になる。右 Shift は Caps Lock にする",
                         "manipulators": [
                             {
                                 "from": {
