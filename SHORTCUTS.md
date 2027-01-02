@@ -103,6 +103,18 @@ F1、F2 などは普通のファンクションキーとして働きます。明
 | ⌥ Esc | 補完の候補を出す(標準の ⌃ Space は、入力ソースの切り替えに使う) |
 | ⇧⌘ O | ファイルの中のシンボルを探す |
 
+## Chrome(Surfingkeys)
+
+Vim のようなキーで操作します。よく使うものだけを載せます。全部の一覧とおすすめの使い方は、[Surfingkeys のチートシート](chrome/CHEATSHEET.md)にあります。
+
+| キー | すること |
+| --- | --- |
+| `f` | リンクを文字で選んで開く |
+| `aa` | 今のページを、ブックマークの stg に入れる |
+| `b` | ブックマークを探して開く |
+| `T` | タブを選んで移る |
+| `?` | 使えるキーを全部出す |
+
 ## アプリに最初からあるキー
 
 自分で設定したものではありませんが、よく使うものです。
@@ -136,6 +148,7 @@ hyper + Return での 3 画面への配置、Karabiner の hyper で Raycast の
 | VS Code Insiders | [vscode/keybindings.json](vscode/keybindings.json) |
 | Raycast | [手順書の 3-9](README.md#3-9-raycast) |
 | Warp | [手順書の 3-10](README.md#3-10-warp) |
+| Surfingkeys | [chrome/surfingkeys.js](chrome/surfingkeys.js) |
 | macOS | [手順書の 3-2](README.md#3-2-mac-の設定とショートカット) |
 
 Hammerspoon と Raycast が重なったら、Hammerspoon を優先します。
