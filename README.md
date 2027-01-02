@@ -509,6 +509,7 @@ Settings > Shortcuts でコマンドを検索し、**Add Hotkey** を押して�
 | Move to Next Space | ⇧ + hyper + N | |
 | Move to Previous Space | ⇧ + hyper + P | |
 | Quit All Apps | hyper + Q | q |
+| Search Tabs(Google Chrome の拡張機能) | hyper + F | |
 | Claude(アプリ) | | c |
 | Raycast Notes | | n |
 
@@ -517,7 +518,7 @@ Settings > Shortcuts でコマンドを検索し、**Add Hotkey** を押して�
 確認: 【Claude】次のとおりになっている。違うものがあれば本人に伝える。
 
 - Settings > Shortcuts の絞り込みで **Hotkey Set** と **Alias Set** を選ぶと、上の表のものと、音声入力の fn だけが並ぶ。**Disabled** には何もない
-- hyper + A / D と hyper + Return に、Raycast のショートカットが割り当たっていない。Hammerspoon で使うので、あれば Raycast 側を外す
+- hyper + A / B / C / D / E / G と hyper + Return に、Raycast のショートカットが割り当たっていない。Hammerspoon で使うので、あれば Raycast 側を外す
 
 確認: 【本人】Caps Lock + H でウィンドウが左半分に、Caps Lock + 左の Shift + N で次のデスクトップに移る。Quit All Apps と Main は、開いているものを閉じるので試さなくてよい。
 
@@ -562,6 +563,18 @@ git config --file ~/.gitconfig.user user.email "メールアドレス"
 | Settings > Appearance | Tab position | Vertical |
 | 新しいタブ > Customize Chrome > Toolbar | オンにするボタン | Forward と Developer Tools だけ。ほかはオフ |
 | アドレスバーを右クリック | Always show AI Mode | チェックを外す |
+| `chrome://settings/ai/gemini` | 上部に Gemini を出す項目 | オフ。ページについて聞くのは Claude in Chrome に任せる |
+| Settings > Performance | Memory Saver | オン、Balanced。Gmail など、止まると困るサイトは Keep specific sites active に足す |
+| メニューバーの Chrome | Warn Before Quitting(⌘Q) | オン |
+| Settings > Search engine > Manage search engines and site search | Site search | 下の 3 つを足す |
+
+アドレスバー(⌘ L)で、ショートカット、Tab、探す言葉の順に打つと、そのサイトの中を探せる。
+
+| Name | Shortcut | URL |
+| --- | --- | --- |
+| GitHub | `gh` | `https://github.com/search?q=%s` |
+| Gmail | `gm` | `https://mail.google.com/mail/u/0/#search/%s` |
+| YouTube | `yt` | `https://www.youtube.com/results?search_query=%s` |
 
 パスワードは Bitwarden で管理するので、Chrome の Password Manager のボタンは出さない。拡張機能の Claude のピン留め(3-5)はそのままにする。
 
@@ -731,6 +744,11 @@ macOS の更新で効かなくなったら、画面の Key repeat rate と Delay
 | 同上 | ⌘H を押したとき | 代わりに F20 を送り、アプリが隠れないようにする |
 | [swap_screens.lua](hammerspoon/swap_screens.lua) | hyper + A / D | 今いる画面のウィンドウを、左 / 右の画面のものとまるごと入れ替える。フルスクリーンのウィンドウがあれば、何もせずに知らせる |
 | [start_work.lua](hammerspoon/start_work.lua) | hyper + Return | 開いているアプリを終了し、作業用のアプリを並べる(次の節) |
+| [chrome.lua](hammerspoon/chrome.lua) | hyper + C / B / G / E | Chrome を手前に出す、見ているページを icebox に入れる、GitHub と Gmail のタブへ移る |
+
+chrome.lua のキーを初めて使うと、Hammerspoon が Chrome を操作してよいか macOS が聞くので、【本人】が許可する。あとから変えるときは、System Settings > Privacy & Security > Automation を開く。サイトを足すときは、init.lua に 1 行足す。
+
+**未確認**: chrome.lua は、Lua の部分だけを Linux で確かめた。Chrome を操作する部分は、Mac で試していない。
 
 ## 作業を始めるとき(hyper + Return)
 

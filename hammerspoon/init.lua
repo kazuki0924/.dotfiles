@@ -18,3 +18,10 @@ hs.hotkey.bind(hyper, 'd', function() swapScreens.swap('toEast') end)
 -- hyper + Return で、アプリをすべて終了してから Slack、Claude、Chrome を起動して配置する
 local startWork = require('start_work')
 hs.hotkey.bind(hyper, 'return', startWork.run)
+
+-- どのアプリからでも Chrome を操作する
+local chrome = require('chrome')
+hs.hotkey.bind(hyper, 'c', chrome.toggle)
+hs.hotkey.bind(hyper, 'b', chrome.stash)
+hs.hotkey.bind(hyper, 'g', function() chrome.site('https://github.com/') end)
+hs.hotkey.bind(hyper, 'e', function() chrome.site('https://mail.google.com/') end)
