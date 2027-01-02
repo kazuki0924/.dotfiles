@@ -12,48 +12,15 @@
 https://github.com/kazuki0924/.dotfiles の README を読み、「2. Claude への決まり」を守って「0. 引き継ぎ前の Mac でする作業」を進めてください。
 ```
 
-0-1 は MacBook Air で、0-2 は Parallels を使っている Mac で、0-3 と 0-4 は工場出荷状態に戻す Mac で行います。
+0-1 は Parallels を使っている Mac で、0-2 と 0-3 は工場出荷状態に戻す Mac で行います。
 
-### 0-1. MacBook Air の Raycast の設定を書き出す
-
-Raycast は **MacBook Air の設定を正**とし、ほかの Mac の設定は引き継ぎません。Air のショートカット、エイリアス、拡張機能などを 1 つのファイル(`.rayconfig`)にまとめ、iCloud Drive を通してほかの Mac で読み込みます([公式の説明](https://manual.raycast.com/import-export))。画面の操作は Claude が computer use で行い、本人はパスフレーズを決めて入力します。
-
-1. 【Claude】Raycast の Settings > About でバージョンを確認する。1 系なら、Raycast の **Check for Updates** で 2 系に更新する。
-   - 1 系のデータを 2 系へ移すには、1.104.16 以降から更新する必要がある。**Check for Updates** を繰り返すと、1 系の最新版、2 系の順に更新される(1.104.7 → 1.104.39 → 2.18.1 で確認済み)。
-   - 2 系の最初の画面は利用規約への同意を兼ねるので、**Get Started** は【本人】が押す。
-   - 更新中に移すデータを選ぶ画面では、**Settings, Aliases & Hotkeys** を含める。
-   - 先に更新するのは、新しい Mac には 2 系が入るため。1 系のファイルも 2 系で読み込めるが、公式の説明では、その場合ショートカットは手動で設定し直す前提になっている。
-2. 【本人】更新後に権限を求められたら許可する。【Claude】Settings > Shortcuts の絞り込みで **Hotkey Set** と **Alias Set** を選び、ショートカットとエイリアスが移ったことを本人と確かめる。
-3. 【Claude】iCloud Drive が使えることを確かめ、置き場所のフォルダを作る。1 つ目のコマンドが失敗したら、【本人】System Settings で iCloud Drive をオンにする。
-
-```bash
-ls -d ~/Library/Mobile\ Documents/com~apple~CloudDocs
-```
-
-```bash
-mkdir -p ~/Library/Mobile\ Documents/com~apple~CloudDocs/Raycast
-```
-
-4. 【Claude】computer use で Raycast の **Export Settings & Data** を開き、パスフレーズの入力欄まで進める。
-5. 【本人】8 文字以上のパスフレーズを決めて入力し、Bitwarden に保存する。前に設定したパスフレーズを Raycast が覚えていて入力欄が出ないときは、それが Bitwarden にあることを確かめる。
-6. 【Claude】書き出しを終え、ファイルを iCloud Drive の `Raycast` フォルダに保存する。別の場所に保存されたら、そこへ移す。
-7. 【Claude】Finder で `Raycast` フォルダを開き、ファイルのアップロードが終わるまで待つ。
-
-`.rayconfig` には、クリップボードの履歴、メモ、AI とのチャットなど個人的な内容も入ります。暗号化されていますが、このリポジトリを含め、公開される場所には置きません。iCloud Drive の `Raycast` フォルダも共有しません。
-
-確認: 【Claude】iCloud Drive の `Raycast` フォルダに今日の日付の `.rayconfig` があり、アップロードが終わっている。【本人】パスフレーズが Bitwarden にある。
-
-computer use で Raycast の使用許可を求めるときに「見つからない」と出たら、Raycast のウィンドウを開いてからもう一度求める(`open -a Raycast`)。
-
-**未確認**: 2 系への更新と、Claude が computer use で Raycast の設定画面を操作できることは確かめた。書き出し、iCloud Drive での受け渡し、読み込みは、まだ実際には試していない。操作できないところは、開く場所と選ぶものを本人に伝えて任せる。
-
-### 0-2. Parallels と Windows のライセンスを確認する
+### 0-1. Parallels と Windows のライセンスを確認する
 
 Parallels を使っている Mac では、4 の「リセット前に【本人】が確認すること」を済ませます。
 
-### 0-3. 消去する前に確認する
+### 0-2. 消去する前に確認する
 
-消去すると元に戻せません。1 つでも確認できないものがあれば、0-4 に進みません。
+消去すると元に戻せません。1 つでも確認できないものがあれば、0-3 に進みません。
 
 1. 【Claude】その Mac にしかないファイルを、読み取りだけで調べて本人に伝える。中身は開かず、場所、量、種類だけを見る。
    - デスクトップ、書類、ダウンロード、ホームフォルダの直下、外付けディスク、仮想マシン、Docker のボリューム
@@ -73,13 +40,13 @@ Parallels を使っている Mac では、4 の「リセット前に【本人】
 
 リポジトリ名やファイル名などの調べた結果は、このリポジトリに書きません。
 
-### 0-4. 工場出荷状態に戻す
+### 0-3. 工場出荷状態に戻す
 
 **2027 年 1 月 2 日時点、macOS 27.3.1(Apple シリコン)の手順です。** バージョンは実機で、手順は [Apple の公式の説明](https://support.apple.com/ja-jp/102664)で確かめました。macOS が新しくなると、画面の名前や手順が変わることがあります。行う前に公式の説明を開き、違うところがあれば公式の説明に従います。
 
 すべて【本人】が行います。
 
-1. 0-3 がすべて終わっていることを確かめ、Mac を電源につなぐ。
+1. 0-2 がすべて終わっていることを確かめ、Mac を電源につなぐ。
 2. 修理に出したことがある Mac、または分からない Mac では、[修理アシスタント](https://support.apple.com/ja-jp/123128)で未完了の修理がないかを確かめる(Apple シリコンで macOS 26 以降の場合)。
 3. Apple メニュー > System Settings > General > **Transfer or Reset** > **Erase All Content and Settings** を選ぶ。
 4. 画面の案内に沿って、Mac のログインパスワードと Apple Account のパスワードを入力する。
@@ -117,7 +84,7 @@ https://github.com/kazuki0924/.dotfiles の README を読み、「2. Claude へ�
   - パスワード、認証コード、ライセンスキーの入力
   - アカウントへのサインイン
   - macOS の権限の許可、利用規約への同意、購入
-  - Mac の消去(0-4)。Claude は消去の画面を開かず、消去するコマンドも実行しない
+  - Mac の消去(0-3)。Claude は消去の画面を開かず、消去するコマンドも実行しない
 - `sudo` が必要なコマンドは、本人にターミナルで実行してもらう。
 - computer use では、ブラウザは見るだけ、ターミナルとエディタはクリックだけができる。Web ページの操作にはブラウザ用のツールを使い、文字の入力が必要なら本人に頼む。
 - アプリの使用許可は、その手順に必要なものだけを求める。
@@ -206,32 +173,21 @@ macOS 27.3 以降は、「アクセシビリティ」の許可が System & App P
 
 ### 3-9. Raycast
 
-0-1 で MacBook Air から書き出し、iCloud Drive に置いたファイルを読み込みます。2 台目、3 台目でも同じファイルを使えます。
+設定ファイルは引き継がず、Claude が computer use で 1 から設定します。値は **MacBook Air の設定を正**とします。
 
-1. 【Claude】iCloud Drive の `Raycast` フォルダにファイルがあることを確かめ、一番新しいものをこの Mac にダウンロードする。フォルダがなければ、【本人】MacBook Air と同じ Apple Account でサインインし、iCloud Drive をオンにする。
+1. 【Claude】Raycast を開く(`open -a Raycast`)。computer use の使用許可を求めるときに「見つからない」と出たら、Raycast のウィンドウを開いてからもう一度求める。
+2. 【本人】最初の画面の **Get Started** を押し(利用規約への同意を兼ねる)、求められた macOS の権限を許可する。
+3. 【Claude】Settings > About で 2 系であることを確かめ、下の値を設定する。
+   - ショートカットとエイリアスは Settings > Shortcuts で設定する。コマンドを検索し、**Record Hotkey** を押してキーを入力するか、**Add Alias** に文字を入力する([公式の説明](https://manual.raycast.com/command-aliases-and-hotkeys))。
+4. 【本人】サインインが必要な拡張機能にサインインする。
 
-```bash
-ls -lt ~/Library/Mobile\ Documents/com~apple~CloudDocs/Raycast
-```
-
-```bash
-brctl download ~/Library/Mobile\ Documents/com~apple~CloudDocs/Raycast/"ファイル名"
-```
-
-2. 【Claude】computer use で Raycast の **Import Settings & Data** を開く。
-3. 【Claude】読み込む項目は、**Settings, Aliases & Hotkeys**、**Extensions**、**Quicklinks**、**Snippets**、**Window Management Layouts** にする。クリップボードの履歴やチャットなどのデータは外す。
-4. 【Claude】iCloud Drive の `Raycast` フォルダのファイルを選び、パスフレーズの入力欄まで進める。
-5. 【本人】Bitwarden に保存したパスフレーズを入力する。
-6. 【Claude】読み込みを終える。Settings > Keyboard > Hyper Key が None 以外なら、None にする。
-7. 【本人】求められた macOS の権限を許可し、各拡張機能にサインインする。
+**未確定**: MacBook Air の起動キー、ショートカット、エイリアス、拡張機能などの値は、Air の設定を確かめてからここに書く。
 
 確認: 【Claude】次のとおりになっている。違うものがあれば本人に伝える。
 
-- 起動キー、Navigation Bindings、拡張機能、Settings > Shortcuts のショートカットとエイリアスが、MacBook Air と同じ
+- Settings > Shortcuts の絞り込みで **Hotkey Set** と **Alias Set** を選ぶと、上の値と同じものだけが並ぶ
 - hyper + A / D と hyper + Return に、Raycast のショートカットが割り当たっていない。Hammerspoon で使うので、あれば Raycast 側を外す
-- Hyper Key: 設定しない。Caps Lock を hyper にするのは Karabiner なので、両方で設定するとぶつかる
-
-**未確定**: MacBook Air の起動キーや拡張機能などの具体的な値は、Air の設定を確かめてからここに書く。
+- Settings > Keyboard > Hyper Key が None。Caps Lock を hyper にするのは Karabiner なので、両方で設定するとぶつかる
 
 ### 3-10. Warp
 
@@ -333,7 +289,7 @@ VS Code Insiders、Karabiner、zsh などの設定はリンクなので、変更
 
 Mac 本体の設定を変えたときは、`scripts/macos.sh` も直します。その Mac だけの zsh 設定は `~/.zshrc.local` に書きます。
 
-Raycast の設定は MacBook Air で変え、0-1 の手順 3 から書き出し直し、iCloud Drive の `Raycast` フォルダに置きます。読み込みは今の設定に追加する形で、[上書きはされない](https://manual.raycast.com/import-export)ため、設定済みの Mac で変わらない項目は手で直します。
+Raycast の設定を変えたときは、3-9 の値も直します。ほかの Mac では、変わった項目を手で設定します。
 
 以前の設定は [.dotfiles-bk](https://github.com/kazuki0924/.dotfiles-bk)(非公開)にあります。
 
