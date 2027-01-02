@@ -4,7 +4,8 @@
 local M = {}
 
 local CHROME = 'com.google.Chrome'
-local STAGING = 'icebox' -- chrome/surfingkeys.js の STAGING と同じ名前にする
+-- chrome/surfingkeys.js の STAGING と同じフォルダ。絵文字だけ、英語だけの名前でもよい
+local STAGING = { '🧊 icebox', '🧊', 'icebox' }
 
 -- AppleScript を実行し、結果を返す。初めてのときは、Chrome の操作を許可するか macOS が聞く
 local function script(source)
@@ -76,15 +77,15 @@ local STASH = ([[
     if my has(bookmarks bar, u) or my has(other bookmarks, u) then return "登録済みです"
     repeat with p in {bookmarks bar, other bookmarks}
       repeat with f in bookmark folders of p
-        if (title of f) is "%s" then
+        if {%s} contains (title of f) then
           make new bookmark item at end of bookmark items of f with properties {title:t, URL:u}
-          return "%s に追加しました: " & t
+          return (title of f) & " に追加しました: " & t
         end if
       end repeat
     end repeat
-    return "%s フォルダがありません"
+    return "icebox フォルダがありません"
   end tell
-]]):gsub('%%s', STAGING)
+]]):format('"' .. table.concat(STAGING, '", "') .. '"')
 
 function M.stash()
   if not hs.application.applicationsForBundleID(CHROME)[1] then

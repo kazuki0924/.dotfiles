@@ -3,10 +3,19 @@
 // 変えたら、開いているページを 2 回読み込み直すと反映される(1 回目で読み込み、2 回目から動く)。
 
 // 仕分け前のブックマークを入れるフォルダの名前
-const STAGING = 'icebox';
+const STAGING = '🧊 icebox';
 
 const say = (message) => api.Front.showBanner(message, 2000);
 const call = (action, args) => new Promise((resolve) => api.RUNTIME(action, args, resolve));
+
+// フォルダ名は「絵文字 英語」が基本で、絵文字だけ、英語だけでも同じものとして扱う
+// (決まりは chrome/RUNBOOK.md の「フォルダの名前」)
+const names = (name) => {
+  const full = name.replace(/\uFE0F/g, '').trim(); // 絵文字の見た目を決める、目に見えない文字を除く
+  const [, emoji, word] = full.match(/^([^\p{L}\p{N}\s]+)\s+(.+)$/u) || [];
+  return emoji ? [full, emoji, word] : [full];
+};
+const same = (a, b) => names(a).includes(names(b)[0]) || names(b).includes(names(a)[0]);
 
 // 今のページを、フォルダを選ばずに icebox へ入れる。タブがグループに入っていれば、icebox の中の
 // グループと同じ名前のフォルダへ入れる(なければ作る)。ブックマークに残っていれば true を返す。
@@ -18,14 +27,15 @@ async function stage() {
     return true;
   }
   const { folders } = await call('getBookmarkFolders');
-  const staging = folders.find((folder) => folder.title.endsWith(`/${STAGING}/`));
+  const staging = folders.find((folder) => same(folder.title.split('/').at(-2), STAGING));
   if (!staging) {
     say(`${STAGING} フォルダがありません`);
     return false;
   }
   const { groups } = await call('getTabGroups');
   const group = groups.find((g) => g.active)?.title.trim();
-  const existing = group && folders.find((folder) => folder.title === `${staging.title}${group}/`);
+  const inside = folders.filter((folder) => folder.title.startsWith(staging.title) && folder.id !== staging.id);
+  const existing = group && inside.find((folder) => same(folder.title.slice(staging.title.length, -1), group));
   const page = {
     url: location.href,
     title: document.title,
